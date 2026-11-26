@@ -22,6 +22,10 @@
 \hypersetup{pdftitle={\reporttitle}}
 \setcounter{tocdepth}{2}
 \ctexset{section={beforeskip=2.1ex plus 0.3ex, afterskip=0.85ex}}
+\ctexset{
+  section/afterindent = true,
+  subsection/afterindent = true
+}
 \raggedbottom
 
 \begin{document}
@@ -67,7 +71,6 @@
 \section{Introduction}
 
 \subsection{A Drop of Red Ink in Water}
-
 When observing a drop of red ink in water, we notice that the color near
 the release point gradually fades as the colored region spreads outward.
 The transition from colored to clear water also becomes more gradual.
@@ -76,14 +79,12 @@ concentration profile develops as the dye spreads and how the width of
 that profile grows over time.
 
 \subsection{Research Question}
-
 How does the microscopic motion of individual dye molecules give rise to the
 spreading of a drop of red ink in still water? How do the shape and width of
 the resulting concentration profile evolve over time?
 
 \subsection{Approach and Mathematical Methods}
-
-\noindent\hspace*{\parindent}We use a symmetric random walk to model the motion
+We use a symmetric random walk to model the motion
 of a dye molecule in still water. The distribution of positions across many
 walkers represents the dye concentration.
 
@@ -98,11 +99,30 @@ water and relate it to what we would see from above. Finally, we use Monte
 Carlo simulations to compare the predicted distributions and check how
 quickly they widen.
 
+
 \section{The Symmetric Random Walk}
 
 \subsection{Independent Steps and Position}
+To model the motion of a dye molecule, we begin by tackling its postion along a single
+spatial axis. We take the release point as the origin and suppose that the molecule moves
+a fixed distance $h>0$ every $\tau$ units of time. At each step, it moves either left or 
+right with equal probability, independently of its previous steps.
+Let $Y_n$ denote the displacement of the molecule during the $n-$th step, with
+\[
+  \Pr(Y_n=h) = \Pr(Y_n=-h) = \frac{1}{2},\quad n=1,2,\dots 
+\]
+
+Let $X_n$ denote the position of the molecule after $n$ steps, so $X_0=0$.
+The position after $n$ steps is the sum of the displacements from each step:
+\[
+  X_n = \sum_{k=1}^{n} Y_k.
+\]
+
+Thus, the position at time $t=n\tau$ is the sum of the signed
+displacements accumulated up to that time.
 
 \subsection{Expected Displacement and Variance}
+
 
 \subsection{Root-Mean-Square Displacement and Square-Root Time Scaling}
 
