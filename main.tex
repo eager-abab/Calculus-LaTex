@@ -15,7 +15,7 @@
   What Lies Behind Diffusion?\texorpdfstring{\\}{ }%
   A Random-Walk Model of Ink Spreading}
 \newcommand{\studentname}{Xiaoyi Zhou \& Taoyu Chen}
-\newcommand{\instructor}{Dr. Zou}
+\newcommand{\instructor}{Dr.\ Zou}
 \newcommand{\submissiondate}{2026.11.26}
 
 \definecolor{coverblue}{HTML}{193652}
@@ -83,31 +83,20 @@ the resulting concentration profile evolve over time?
 
 \subsection{Approach and Mathematical Methods}
 
-We model the motion of an individual dye molecule in still water as a
-symmetric random walk. For many molecules released near the same point,
-the distribution of their positions determines the expected concentration
-profile. This connects the motion of a single molecule to the spreading
-observed at the scale of the ink drop.
+\noindent\hspace*{\parindent}We use a symmetric random walk to model the motion
+of a dye molecule in still water. The distribution of positions across many
+walkers represents the dye concentration.
 
-We begin in one dimension, where counting paths gives the exact binomial
-distribution of the walker's position after a given number of steps.
-Stirling's formula and a Taylor expansion near the center yield its Gaussian
-limit. The same walk also gives a recurrence for the change in probability
-at each lattice site over one time step. A Taylor expansion of this
-recurrence under the same diffusive scaling leads to the diffusion equation.
-We solve it for an idealized point release and compare the resulting heat
-kernel with the Gaussian limit. The comparison connects the shape of the
-concentration profile and the growth of its width to the statistics of the
-underlying walk.
+We study the one-dimensional walk in two ways. First, we count paths to find
+the exact position distribution and show how it approaches a Gaussian.
+Second, we derive the diffusion equation from the walk's one-step recurrence.
+We then compare its point-source solution with that Gaussian limit to see
+how both approaches describe the shape and width of the dye distribution.
 
-The one-dimensional model describes spreading along a single coordinate.
-To relate this result to the ink drop, we extend the analysis to two and
-three dimensions and use mean-square displacement to quantify spreading
-in each case. Integrating the three-dimensional concentration over depth
-gives a horizontal distribution that can be compared with a view of the ink
-cloud from above. Finally, Monte Carlo simulations allow us to compare
-simulated endpoint distributions with the theoretical profiles and check
-the predicted growth of mean-square displacement over time.
+We extend the model to two and three dimensions to describe spreading in
+water and relate it to what we would see from above. Finally, we use Monte
+Carlo simulations to compare the predicted distributions and check how
+quickly they widen.
 
 \section{The Symmetric Random Walk}
 
