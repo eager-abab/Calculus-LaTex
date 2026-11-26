@@ -1,8 +1,6 @@
-# What Lies Behind Diffusion?
+#（假装正经ing）
+# What Lies Behind Diffusion? A Random-Walk Model of Ink Spreading
 
-**A Random-Walk Model of Ink Spreading**
-
-微积分期末项目 · 从随机游走到扩散方程
 
 一滴红墨水落入水中后，染料分子的运动方向不断改变，整团墨水的浓度分布却会以有规律的方式向外扩展。本项目用随机游走近似单个染料分子的布朗运动，再从大量粒子的位置分布推导宏观的扩散规律。
 
