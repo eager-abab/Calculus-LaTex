@@ -11,7 +11,9 @@
 \usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
 
-\newcommand{\reporttitle}{From Random Walks to the Diffusion Equation}
+\newcommand{\reporttitle}{%
+  What Lies Behind Diffusion?\texorpdfstring{\\}{ }%
+  A Random-Walk Model of Ink Spreading}
 \newcommand{\studentname}{Xiaoyi Zhou \& Taoyu Chen}
 \newcommand{\instructor}{Dr. Zou}
 \newcommand{\submissiondate}{2026.11.26}
@@ -32,10 +34,9 @@
       align=center,
       inner sep=0pt,
       text=coverblue,
-      font=\fontsize{33}{39}\selectfont\bfseries
+      font=\fontsize{26}{34}\selectfont\bfseries
    ] (title) at ([yshift=30mm]current page.center) {%
-      From Random Walks \\
-      to the Diffusion Equation%
+      \reporttitle%
     };
     \node[anchor=north, inner sep=0pt] at ([yshift=-18mm]title.south) {%
       \large\bfseries
@@ -54,18 +55,7 @@
 \phantomsection
 \addcontentsline{toc}{section}{\abstractname}
 \begin{abstract}
-This report examines how a one-dimensional symmetric random walk gives rise
-to the diffusion equation. It treats the problem in two ways. First, the exact
-endpoint distribution is obtained from the binomial law. Stirling's formula
-and a Taylor expansion give its Gaussian limit under diffusive scaling.
-Second, a Taylor expansion of the one-step probability recurrence yields the
-diffusion equation in the same scaling limit. A similarity transformation
-gives the Gaussian heat kernel for a point-source initial condition. The two
-approaches identify the same limiting density, with variance \(2Dt\), where
-\(D\) is the diffusion coefficient. A Monte Carlo study is outlined to compare
-the empirical endpoint distribution with the binomial law and its Gaussian
-approximation. The report also considers how a scaled bias introduces a drift
-term into the continuum equation.
+
 \end{abstract}
 \clearpage
 
@@ -75,193 +65,138 @@ term into the continuum equation.
 \pagenumbering{arabic}
 
 \section{Introduction}
-Ask how an unbiased one-dimensional random walk gives rise to the diffusion
-equation. Introduce the probability and differential equation approaches
-used to answer this question.
 
-\subsection{Background on Random Walks and Diffusion}
+\subsection{A Drop of Red Ink in Water}
 
-\subsection{Microscopic Random Motion and Macroscopic Deterministic Laws}
+When observing a drop of red ink in water, we notice that the color near
+the release point gradually fades as the colored region spreads outward.
+The transition from colored to clear water also becomes more gradual.
+How can we describe this change quantitatively? We want to explore what
+concentration profile develops as the dye spreads and how the width of
+that profile grows over time.
 
 \subsection{Research Question}
 
+How does the microscopic motion of individual dye molecules give rise to the
+spreading of a drop of red ink in still water? How do the shape and width of
+the resulting concentration profile evolve over time?
+
 \subsection{Approach and Mathematical Methods}
 
-\section{Mathematical Model of the Random Walk}
-Define independent steps of length \(h\), taken every \(\tau\) units of time.
-Compute the mean and variance of the walk and explain why its root-mean-square
-displacement grows like \(\sqrt{t}\).
-% Define the position as a sum of independent increments and introduce D.
+We model the motion of an individual dye molecule in still water as a
+symmetric random walk. For many molecules released near the same point,
+the distribution of their positions determines the expected concentration
+profile. This connects the motion of a single molecule to the spreading
+observed at the scale of the ink drop.
 
-\subsection{Definition and Assumptions}
+We begin in one dimension, where counting paths gives the exact binomial
+distribution of the walker's position after a given number of steps.
+Stirling's formula and a Taylor expansion near the center yield its Gaussian
+limit. The same walk also gives a recurrence for the change in probability
+at each lattice site over one time step. A Taylor expansion of this
+recurrence under the same diffusive scaling leads to the diffusion equation.
+We solve it for an idealized point release and compare the resulting heat
+kernel with the Gaussian limit. The comparison connects the shape of the
+concentration profile and the growth of its width to the statistics of the
+underlying walk.
 
-\subsection{Random Variables, Independence and Position}
+The one-dimensional model describes spreading along a single coordinate.
+To relate this result to the ink drop, we extend the analysis to two and
+three dimensions and use mean-square displacement to quantify spreading
+in each case. Integrating the three-dimensional concentration over depth
+gives a horizontal distribution that can be compared with a view of the ink
+cloud from above. Finally, Monte Carlo simulations allow us to compare
+simulated endpoint distributions with the theoretical profiles and check
+the predicted growth of mean-square displacement over time.
+
+\section{The Symmetric Random Walk}
+
+\subsection{Independent Steps and Position}
 
 \subsection{Expected Displacement and Variance}
 
 \subsection{Root-Mean-Square Displacement and Square-Root Time Scaling}
 
-\subsection{Definition and Meaning of the Diffusion Coefficient}
+\subsection{The Diffusion Coefficient}
 
-\section{Exact Probability Distribution}
-Count the walks that end at a given position and derive the binomial law.
-Use the walk's one-step evolution to obtain the corresponding probability
-recurrence.
-% State the parity restriction on reachable lattice sites.
+\section{Exact Distribution and the Gaussian Limit}
 
-\subsection{Combinatorial Derivation}
+\subsection{Path Counting and the Binomial Law}
 
-\subsection{Relationship to the Binomial Distribution}
+\subsection{Parity of Reachable Lattice Sites}
 
-\subsection{The Binomial Theorem and Pascal's Triangle}
+\subsection{Stirling's Formula and the Central Taylor Expansion}
 
-\subsection{Discrete Probability Recurrence}
+\subsection{Standardization and the de Moivre--Laplace Theorem}
 
-\subsection{Changes in the Distribution with Step Count}
-
-\section{From the Binomial Law to the Gaussian}
-Use Stirling's formula and a Taylor expansion near the center to obtain
-the Gaussian approximation. Explain how lattice probabilities give a
-continuous density through Riemann sums.
-% Connect the result to the de Moivre--Laplace theorem.
-
-\subsection{Asymptotic Equivalence}
-
-\subsection{Stirling's Formula and Its Mathematical Basis}
-
-\subsection{Stirling Approximation of the Binomial Law}
-
-\subsection{Taylor Expansion Near the Center}
-
-\subsection{Standardization}
-
-\subsection{From Point Probabilities to a Density by Riemann Sums}
-
-\subsection{Proof of the de Moivre--Laplace Theorem}
-
-\subsection{Link to the General Central Limit Theorem}
+\subsection{From Lattice Probabilities to a Density by Riemann Sums}
 
 \section{Derivation of the Diffusion Equation}
-Expand the discrete recurrence in space and time. Explain why symmetry cancels
-the first spatial derivative, and take \(h,\tau\to 0\) with
-\(h^2/(2\tau)\to D>0\) to obtain
+
+\subsection{The One-Step Probability Recurrence}
+
+\subsection{Taylor Expansion in Space and Time}
+
+\subsection{Symmetry and Cancellation of First Derivatives}
+
+\subsection{Diffusive Scaling and the Formal Continuum Limit}
+
+% Track the Taylor remainders and state the assumptions of the formal limit.
+Under the scaling \(h,\tau\to 0\) with \(h^2/(2\tau)\to D>0\), the limiting
+density \(u\) satisfies
 \[
   \frac{\partial u}{\partial t}
   = D\frac{\partial^2 u}{\partial x^2}.
 \]
-% Define u as a probability density and state the scope of the formal limit.
 
-\subsection{Discrete Evolution Equation}
+\section{The Heat Kernel and Its Properties}
 
-\subsection{Continuous Space and Time Variables}
+\subsection{The Point-Source Initial Condition}
 
-\subsection{Time Taylor Expansion}
+\subsection{Similarity Scaling and Reduction to an ODE}
 
-\subsection{Spatial Taylor Expansion}
+\subsection{The Gaussian Integral and Normalization}
 
-\subsection{Symmetry and Cancellation of First Derivatives}
+\subsection{Verification, Mass Conservation, and Variance}
 
-\subsection{Taylor Remainders and Small Parameters}
+\section{Agreement of the Two Derivations}
 
-\subsection{The Diffusive Continuum Limit}
+\subsection{From the Binomial Limit to the Heat Kernel}
 
-\subsection{Equation and Interpretation}
+\subsection{Matching the Diffusion Coefficient and the Spreading Rate}
 
-\subsection{Scope of the Formal Derivation}
+\section{Random Walks and Diffusion in Two and Three Dimensions}
 
-\section{Solving the Diffusion Equation}
-Use a similarity variable to reduce the diffusion equation to an ordinary
-differential equation. Normalize the resulting Gaussian and verify the
-point-source initial condition.
-% Include the Gaussian integral, conservation of mass, and variance 2Dt.
+\subsection{Multidimensional Random Walks and Coordinate Variances}
 
-\subsection{Initial and Spatial Conditions}
+\subsection{The Multidimensional Diffusion Equation and Heat Kernel}
 
-\subsection{Scale Invariance}
+\subsection{Mean-Square Displacement and Dimension}
 
-\subsection{Similarity Transformation}
+% Compare the mean-square displacement \(2dDt\) in dimension \(d\)
+% with the coordinate variance \(2Dt\).
 
-\subsection{Chain Rule Reduction to an ODE}
-
-\subsection{Order Reduction and Separation of Variables}
-
-\subsection{Derivation of the Gaussian Integral}
-
-\subsection{Normalization}
-
-\subsection{The Heat Kernel and Verification}
-
-\subsection{Mean, Variance and Initial Limit}
-
-\section{Connecting the Two Approaches}
-Compare the Gaussian limit of the binomial distribution with the heat kernel.
-Match their normalization and variance under the same diffusive scaling.
-
-\subsection{Probability Route}
-
-\subsection{Differential Equation Route}
-
-\subsection{Equivalence of the Results}
-
-\subsection{The Central Limit Theorem and Diffusion}
-
-\subsection{Microscopic Randomness and Macroscopic Determinism}
+\subsection{Horizontal Projection of a Three-Dimensional Dye Cloud}
 
 \section{Numerical Experiments}
-Simulate independent walks, compare the empirical endpoint distribution with
-the binomial law and Gaussian approximation, and test the linear growth
-of variance with time.
-% Report step counts and sample sizes, and explain finite-sample error.
 
-\subsection{Monte Carlo Simulation}
+\subsection{Monte Carlo Simulation in One, Two, and Three Dimensions}
 
-\subsection{Python Simulation of the One-Dimensional Walk}
+\subsection{Comparison with the Binomial Law and Heat Kernel}
 
-\subsection{Empirical Endpoint Distribution}
+\subsection{Testing the Growth of Mean-Square Displacement}
 
-\subsection{Monte Carlo, Binomial and Gaussian Comparison}
+\subsection{Finite-Sample Error and Spatial Resolution}
 
-\subsection{Variance Linear in Time}
+\section{Discussion and Conclusion}
 
-\subsection{Effects of Ensemble Size and Step Count}
+\subsection{Interpreting the Spreading of the Ink Drop}
 
-\subsection{Numerical Error and Visualization}
+\subsection{Point-Source, Still-Water, and Boundary Assumptions}
 
-\section{Extension to Biased Random Walks}
-Derive the mean and variance for unequal step probabilities. Explain how
-an appropriate scaling of the bias gives a drift term in the continuum
-equation.
-% State the scaling of the bias needed for a finite drift velocity.
+\subsection{Extension to Drift and Advection--Diffusion}
 
-\subsection{Changing the Symmetry Assumption}
-
-\subsection{Mean and Variance of the Biased Walk}
-
-\subsection{Biased Evolution Equation}
-
-\subsection{First Derivative and Drift Velocity}
-
-\subsection{Scaling and the Advection--Diffusion Equation}
-
-\subsection{Solution of the Advection--Diffusion Equation}
-
-\subsection{Numerical Comparison With the Symmetric Case}
-
-\subsection{Applications in Material Transport and Life Sciences}
-
-\section{Conclusion and Discussion}
-Summarize what the two derivations establish and discuss the assumptions
-behind the diffusion limit.
-
-\subsection{Main Mathematical Results}
-
-\subsection{The Discrete and Continuous Models}
-
-\subsection{Probability, Analysis and Differential Equations}
-
-\subsection{Assumptions and Limitations}
-
-\subsection{Further Directions}
+% Use a biased walk as a brief extension of the symmetric model.
 
 \section*{References}
 \addcontentsline{toc}{section}{References}
