@@ -1,0 +1,115 @@
+\documentclass[UTF8,a4paper,11pt,scheme=plain,fontset=fandol]{ctexart}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\reporttitle}{From Random Walks to the Diffusion Equation}
+% Replace these fields when the submission details are known.
+\newcommand{\studentname}{\rule{64mm}{0.4pt}}
+\newcommand{\studentid}{\rule{64mm}{0.4pt}}
+\newcommand{\instructor}{\rule{64mm}{0.4pt}}
+\newcommand{\submissiondate}{\rule{64mm}{0.4pt}}
+
+\definecolor{coverblue}{HTML}{193652}
+\hypersetup{pdftitle={\reporttitle}}
+\setcounter{tocdepth}{1}
+\ctexset{section={beforeskip=2.1ex plus 0.3ex, afterskip=0.85ex}}
+\raggedbottom
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \raggedright
+  \vspace*{16mm}
+
+  \vspace{34mm}
+  {\color{coverblue}\rule{24mm}{1.2pt}\par}
+  \vspace{7mm}
+  {\color{coverblue}\bfseries\fontsize{33}{39}\selectfont
+    From Random Walks\\to the Diffusion Equation\par}
+
+  \vfill
+  {\renewcommand{\arraystretch}{1.65}
+    \begin{tabular}{@{}l@{\hspace{12mm}}l@{}}
+      Student name & \studentname{X} \\
+      Student ID & \studentid \\
+      Instructor & \instructor \\
+      Submission date & \submissiondate
+    \end{tabular}\par
+  }
+  \vspace{18mm}
+\end{titlepage}
+
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\pdfbookmark[0]{Contents}{toc}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\section{Introduction}
+Ask how an unbiased one-dimensional random walk gives rise to the diffusion
+equation. Introduce the probability and differential equation approaches
+used to answer this question.
+
+\section{Mathematical Model of the Random Walk}
+Define independent steps of length \(h\), taken every \(\tau\) units of time.
+Compute the mean and variance of the walk and explain why its root-mean-square
+displacement grows like \(\sqrt{t}\).
+% Define the position as a sum of independent increments and introduce D.
+
+\section{Exact Probability Distribution}
+Count the walks that end at a given position and derive the binomial law.
+Use the walk's one-step evolution to obtain the corresponding probability
+recurrence.
+% State the parity restriction on reachable lattice sites.
+
+\section{From the Binomial Law to the Gaussian}
+Use Stirling's formula and a Taylor expansion near the center to obtain
+the Gaussian approximation. Explain how lattice probabilities give a
+continuous density through Riemann sums.
+% Connect the result to the de Moivre--Laplace theorem.
+
+\section{Derivation of the Diffusion Equation}
+Expand the discrete recurrence in space and time. Explain why symmetry cancels
+the first spatial derivative, and take \(h,\tau\to 0\) with
+\(h^2/(2\tau)\to D>0\) to obtain
+\[
+  \frac{\partial u}{\partial t}
+  = D\frac{\partial^2 u}{\partial x^2}.
+\]
+% Define u as a probability density and state the scope of the formal limit.
+
+\section{Solving the Diffusion Equation}
+Use a similarity variable to reduce the diffusion equation to an ordinary
+differential equation. Normalize the resulting Gaussian and verify the
+point-source initial condition.
+% Include the Gaussian integral, conservation of mass, and variance 2Dt.
+
+\section{Connecting the Two Approaches}
+Compare the Gaussian limit of the binomial distribution with the heat kernel.
+Match their normalization and variance under the same diffusive scaling.
+
+\section{Numerical Experiments}
+Simulate independent walks, compare the empirical endpoint distribution with
+the binomial law and Gaussian approximation, and test the linear growth
+of variance with time.
+% Report step counts and sample sizes, and explain finite-sample error.
+
+\section{Extension to Biased Random Walks}
+Derive the mean and variance for unequal step probabilities. Explain how
+an appropriate scaling of the bias gives a drift term in the continuum
+equation.
+% State the scaling of the bias needed for a finite drift velocity.
+
+\section{Conclusion and Discussion}
+Summarize what the two derivations establish and discuss the assumptions
+behind the diffusion limit.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+% Add the works cited in the finished report here.
+
+\end{document}
