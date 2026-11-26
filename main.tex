@@ -18,8 +18,7 @@
 
 \definecolor{coverblue}{HTML}{193652}
 \hypersetup{pdftitle={\reporttitle}}
-% 目录只显示一级章节。改成 2 后也会显示小节。
-\setcounter{tocdepth}{1}
+\setcounter{tocdepth}{2}
 \ctexset{section={beforeskip=2.1ex plus 0.3ex, afterskip=0.85ex}}
 \raggedbottom
 
@@ -52,6 +51,24 @@
 
 \pagenumbering{roman}
 \hypersetup{pageanchor=true}
+\phantomsection
+\addcontentsline{toc}{section}{\abstractname}
+\begin{abstract}
+This report examines how a one-dimensional symmetric random walk gives rise
+to the diffusion equation. It treats the problem in two ways. First, the exact
+endpoint distribution is obtained from the binomial law. Stirling's formula
+and a Taylor expansion give its Gaussian limit under diffusive scaling.
+Second, a Taylor expansion of the one-step probability recurrence yields the
+diffusion equation in the same scaling limit. A similarity transformation
+gives the Gaussian heat kernel for a point-source initial condition. The two
+approaches identify the same limiting density, with variance \(2Dt\), where
+\(D\) is the diffusion coefficient. A Monte Carlo study is outlined to compare
+the empirical endpoint distribution with the binomial law and its Gaussian
+approximation. The report also considers how a scaled bias introduces a drift
+term into the continuum equation.
+\end{abstract}
+\clearpage
+
 \pdfbookmark[0]{Contents}{toc}
 \tableofcontents
 \clearpage
@@ -62,11 +79,29 @@ Ask how an unbiased one-dimensional random walk gives rise to the diffusion
 equation. Introduce the probability and differential equation approaches
 used to answer this question.
 
+\subsection{Background on Random Walks and Diffusion}
+
+\subsection{Microscopic Random Motion and Macroscopic Deterministic Laws}
+
+\subsection{Research Question}
+
+\subsection{Approach and Mathematical Methods}
+
 \section{Mathematical Model of the Random Walk}
 Define independent steps of length \(h\), taken every \(\tau\) units of time.
 Compute the mean and variance of the walk and explain why its root-mean-square
 displacement grows like \(\sqrt{t}\).
 % Define the position as a sum of independent increments and introduce D.
+
+\subsection{Definition and Assumptions}
+
+\subsection{Random Variables, Independence and Position}
+
+\subsection{Expected Displacement and Variance}
+
+\subsection{Root-Mean-Square Displacement and Square-Root Time Scaling}
+
+\subsection{Definition and Meaning of the Diffusion Coefficient}
 
 \section{Exact Probability Distribution}
 Count the walks that end at a given position and derive the binomial law.
@@ -74,11 +109,37 @@ Use the walk's one-step evolution to obtain the corresponding probability
 recurrence.
 % State the parity restriction on reachable lattice sites.
 
+\subsection{Combinatorial Derivation}
+
+\subsection{Relationship to the Binomial Distribution}
+
+\subsection{The Binomial Theorem and Pascal's Triangle}
+
+\subsection{Discrete Probability Recurrence}
+
+\subsection{Changes in the Distribution with Step Count}
+
 \section{From the Binomial Law to the Gaussian}
 Use Stirling's formula and a Taylor expansion near the center to obtain
 the Gaussian approximation. Explain how lattice probabilities give a
 continuous density through Riemann sums.
 % Connect the result to the de Moivre--Laplace theorem.
+
+\subsection{Asymptotic Equivalence}
+
+\subsection{Stirling's Formula and Its Mathematical Basis}
+
+\subsection{Stirling Approximation of the Binomial Law}
+
+\subsection{Taylor Expansion Near the Center}
+
+\subsection{Standardization}
+
+\subsection{From Point Probabilities to a Density by Riemann Sums}
+
+\subsection{Proof of the de Moivre--Laplace Theorem}
+
+\subsection{Link to the General Central Limit Theorem}
 
 \section{Derivation of the Diffusion Equation}
 Expand the discrete recurrence in space and time. Explain why symmetry cancels
@@ -90,15 +151,61 @@ the first spatial derivative, and take \(h,\tau\to 0\) with
 \]
 % Define u as a probability density and state the scope of the formal limit.
 
+\subsection{Discrete Evolution Equation}
+
+\subsection{Continuous Space and Time Variables}
+
+\subsection{Time Taylor Expansion}
+
+\subsection{Spatial Taylor Expansion}
+
+\subsection{Symmetry and Cancellation of First Derivatives}
+
+\subsection{Taylor Remainders and Small Parameters}
+
+\subsection{The Diffusive Continuum Limit}
+
+\subsection{Equation and Interpretation}
+
+\subsection{Scope of the Formal Derivation}
+
 \section{Solving the Diffusion Equation}
 Use a similarity variable to reduce the diffusion equation to an ordinary
 differential equation. Normalize the resulting Gaussian and verify the
 point-source initial condition.
 % Include the Gaussian integral, conservation of mass, and variance 2Dt.
 
+\subsection{Initial and Spatial Conditions}
+
+\subsection{Scale Invariance}
+
+\subsection{Similarity Transformation}
+
+\subsection{Chain Rule Reduction to an ODE}
+
+\subsection{Order Reduction and Separation of Variables}
+
+\subsection{Derivation of the Gaussian Integral}
+
+\subsection{Normalization}
+
+\subsection{The Heat Kernel and Verification}
+
+\subsection{Mean, Variance and Initial Limit}
+
 \section{Connecting the Two Approaches}
 Compare the Gaussian limit of the binomial distribution with the heat kernel.
 Match their normalization and variance under the same diffusive scaling.
+
+\subsection{Probability Route}
+
+\subsection{Differential Equation Route}
+
+\subsection{Equivalence of the Results}
+
+\subsection{The Central Limit Theorem and Diffusion}
+
+\subsection{Microscopic Randomness and Macroscopic Determinism}
 
 \section{Numerical Experiments}
 Simulate independent walks, compare the empirical endpoint distribution with
@@ -106,15 +213,55 @@ the binomial law and Gaussian approximation, and test the linear growth
 of variance with time.
 % Report step counts and sample sizes, and explain finite-sample error.
 
+\subsection{Monte Carlo Simulation}
+
+\subsection{Python Simulation of the One-Dimensional Walk}
+
+\subsection{Empirical Endpoint Distribution}
+
+\subsection{Monte Carlo, Binomial and Gaussian Comparison}
+
+\subsection{Variance Linear in Time}
+
+\subsection{Effects of Ensemble Size and Step Count}
+
+\subsection{Numerical Error and Visualization}
+
 \section{Extension to Biased Random Walks}
 Derive the mean and variance for unequal step probabilities. Explain how
 an appropriate scaling of the bias gives a drift term in the continuum
 equation.
 % State the scaling of the bias needed for a finite drift velocity.
 
+\subsection{Changing the Symmetry Assumption}
+
+\subsection{Mean and Variance of the Biased Walk}
+
+\subsection{Biased Evolution Equation}
+
+\subsection{First Derivative and Drift Velocity}
+
+\subsection{Scaling and the Advection--Diffusion Equation}
+
+\subsection{Solution of the Advection--Diffusion Equation}
+
+\subsection{Numerical Comparison With the Symmetric Case}
+
+\subsection{Applications in Material Transport and Life Sciences}
+
 \section{Conclusion and Discussion}
 Summarize what the two derivations establish and discuss the assumptions
 behind the diffusion limit.
+
+\subsection{Main Mathematical Results}
+
+\subsection{The Discrete and Continuous Models}
+
+\subsection{Probability, Analysis and Differential Equations}
+
+\subsection{Assumptions and Limitations}
+
+\subsection{Further Directions}
 
 \section*{References}
 \addcontentsline{toc}{section}{References}
