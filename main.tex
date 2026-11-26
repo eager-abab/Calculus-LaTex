@@ -1,18 +1,24 @@
-\documentclass[UTF8,a4paper,11pt,scheme=plain,fontset=fandol]{ctexart}
+\RequirePackage{iftex}
+\ifPDFTeX
+  \PassOptionsToClass{fontset=none}{ctexart}
+\else
+  \PassOptionsToClass{fontset=fandol}{ctexart}
+\fi
+\documentclass[UTF8,a4paper,11pt,scheme=plain]{ctexart}
 \usepackage[margin=27mm]{geometry}
 \usepackage{amsmath}
 \usepackage{xcolor}
+\usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
 
 \newcommand{\reporttitle}{From Random Walks to the Diffusion Equation}
-% Replace these fields when the submission details are known.
-\newcommand{\studentname}{\rule{64mm}{0.4pt}}
-\newcommand{\studentid}{\rule{64mm}{0.4pt}}
-\newcommand{\instructor}{\rule{64mm}{0.4pt}}
-\newcommand{\submissiondate}{\rule{64mm}{0.4pt}}
+\newcommand{\studentname}{Xiaoyi Zhou \& Taoyu Chen}
+\newcommand{\instructor}{Dr. Zou}
+\newcommand{\submissiondate}{2026.11.26}
 
 \definecolor{coverblue}{HTML}{193652}
 \hypersetup{pdftitle={\reporttitle}}
+% 目录只显示一级章节。改成 2 后也会显示小节。
 \setcounter{tocdepth}{1}
 \ctexset{section={beforeskip=2.1ex plus 0.3ex, afterskip=0.85ex}}
 \raggedbottom
@@ -21,25 +27,27 @@
 
 \hypersetup{pageanchor=false}
 \begin{titlepage}
-  \raggedright
-  \vspace*{16mm}
-
-  \vspace{34mm}
-  {\color{coverblue}\rule{24mm}{1.2pt}\par}
-  \vspace{7mm}
-  {\color{coverblue}\bfseries\fontsize{33}{39}\selectfont
-    From Random Walks\\to the Diffusion Equation\par}
-
-  \vfill
-  {\renewcommand{\arraystretch}{1.65}
-    \begin{tabular}{@{}l@{\hspace{12mm}}l@{}}
-      Student name & \studentname{X} \\
-      Student ID & \studentid \\
-      Instructor & \instructor \\
-      Submission date & \submissiondate
-    \end{tabular}\par
-  }
-  \vspace{18mm}
+  \null
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[
+      align=center,
+      inner sep=0pt,
+      text=coverblue,
+      font=\fontsize{33}{39}\selectfont\bfseries
+   ] (title) at ([yshift=30mm]current page.center) {%
+      From Random Walks \\
+      to the Diffusion Equation%
+    };
+    \node[anchor=north, inner sep=0pt] at ([yshift=-18mm]title.south) {%
+      \large\bfseries
+      \renewcommand{\arraystretch}{1.65}
+      \begin{tabular}{@{}l@{\hspace{12mm}}l@{}}
+        Student name & \studentname \\
+        Instructor & \instructor \\
+        Submission date & \submissiondate
+      \end{tabular}%
+    };
+  \end{tikzpicture}
 \end{titlepage}
 
 \pagenumbering{roman}
