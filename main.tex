@@ -103,108 +103,43 @@ quickly they widen.
 \section{The Symmetric Random Walk}
 
 \subsection{Independent Steps and Position}
-To model the motion of a dye molecule, we begin by tackling its postion along a single
-spatial axis. We take the release point as the origin and suppose that the molecule moves
-a fixed distance $h>0$ every $\tau$ units of time. At each step, it moves either left or 
-right with equal probability, independently of its previous steps.
-Let $Y_n$ denote the displacement of the molecule during the $n-$th step, with
+We model the motion of a dye molecule along one axis, with the release point
+at $X_0=0$. Every $\tau>0$ units of time, the molecule takes an independent
+step of length $h>0$ to the left or right. If $Y_k$ is the signed displacement
+of step $k$, then
 \[
-  \Pr(Y_n=h) = \Pr(Y_n=-h) = \frac{1}{2},\quad n=1,2,\dots 
+  \Pr(Y_k=h)=\Pr(Y_k=-h)=\tfrac12.
+\]
+At time $t=n\tau$, its position is
+\[
+  X_n=X_{n-1}+Y_n=\sum_{k=1}^{n}Y_k.
 \]
 
-Let $X_n$ denote the position of the molecule after $n$ steps, so $X_0=0$.
-The position after $n$ steps satisfies
+\subsection{Mean and Variance}
+By symmetry, $\operatorname{E}[Y_k]=0$. Since $Y_k^2=h^2$,
+$\operatorname{Var}(Y_k)=h^2$. Linearity of expectation and independence
+of the steps give
 \[
-  X_n = X_{n-1} + Y_n.
-\]
-
-Applying this relation repeatedly gives
-\[
-  X_n = \sum_{k=1}^{n} Y_k.
-\]
-
-Thus, the position at time $t=n\tau$ is the sum of the signed
-displacements accumulated up to that time.
-
-\subsection{Expected Displacement and Variance}
-At each step, the displacements $+h$ and $-h$ are equally likely, so
-\[
-  \operatorname{E}[Y_n] = \frac{1}{2}h + \frac{1}{2}(-h) = 0.
-\]
-
-Taking expectations in $X_n=X_{n-1}+Y_n$ gives
-\[
-  \operatorname{E}[X_n]
-  = \operatorname{E}[X_{n-1}] + \operatorname{E}[Y_n]
-  = \operatorname{E}[X_{n-1}].
-\]
-
-Since \(X_0=0\), the expected position is zero after any number of steps.
-
-To measure how far the distribution spreads around the origin, we compute
-the variance. Because $\operatorname{E}[X_n]=0$, the variance is
-$\operatorname{E}[X_n^2]$. Squaring the position recurrence and taking
-expectations gives
-\[
-  \operatorname{E}[X_n^2] = \operatorname{E}[X_{n-1}^2] + 2\operatorname{E}[X_{n-1}Y_n] + \operatorname{E}[Y_n^2].
-\]
-
-The position $X_{n-1}$ depends only on the first $n-1$ steps, so it is
-independent of $Y_n$. Thus
-$\operatorname{E}[X_{n-1}Y_n] = \operatorname{E}[X_{n-1}]\operatorname{E}[Y_n] = 0$.
-Also, $Y_n^2=h^2$ for either step direction. It follows that
-\[
-  \operatorname{Var}(X_n) = \operatorname{Var}(X_{n-1}) + h^2.
-\]
-
-Starting from $\operatorname{Var}(X_0)=0$, we obtain
-\[
-  \operatorname{Var}(X_n)=nh^2.
-\]
-
-The distribution therefore stays centered at the origin, and its variance grows linearly with the number of steps.
-
-\subsection{Root-Mean-Square Displacement and Square-Root Time Scaling}
-
-The variance measures the spread of the walk in units of length squared.
-To express this spread as a distance, we use the root-mean-square (RMS)
-displacement from the release point. Since $\operatorname{E}[X_n]=0$,
-the RMS displacement equals the standard deviation of $X_n$, so
-\[
-  \sqrt{\operatorname{E}[X_n^2]}
-  = \sqrt{\operatorname{Var}(X_n)}
-  = h\sqrt{n}.
-\]
-
-At the observation times $t=n\tau$, substituting $n=t/\tau$ gives
-\[
-  h\sqrt{n} = h\sqrt{\frac{t}{\tau}}
-  = \frac{h}{\sqrt{\tau}}\sqrt{t}.
-\]
-
-Thus, the typical distance of a molecule from the release point grows in proportion to $\sqrt{t}$.
-
-\subsection{The Diffusion Coefficient}
-
-Each step increases the position variance by $h^2$ and takes time
-$\tau$, so the variance grows at a rate of $\frac{h^2}{\tau}$ per unit time.
-We define the diffusion coefficient $D$ as half this rate:
-\[
-  D = \frac{h^2}{2\tau}.
-\]
-
-At the observation times $t=n\tau$, the variance and the RMS displacement
-can be written as
-\[
-  \operatorname{Var}(X_n) = 2Dt,
+  \operatorname{E}[X_n]=0,
   \qquad
-  \sqrt{\operatorname{E}[X_n^2]} = \sqrt{2Dt}.
+  \operatorname{Var}(X_n)
+  =\sum_{k=1}^{n}\operatorname{Var}(Y_k)=nh^2.
 \]
+The distribution stays centered at the release point as its variance
+grows linearly with the number of steps.
 
-The units of $D$ are length squared per unit time. A larger $D$ gives a
-wider position distribution at the same elapsed time. This definition also
-matches the coefficient that appears in the diffusion equation derived
-later.
+\subsection{Diffusion Coefficient and Spreading Rate}
+Since $t=n\tau$, the variance grows at rate $h^2/\tau$. We define the
+diffusion coefficient $D=h^2/(2\tau)$, which has units of length squared
+per unit time. Because $X_n$ has zero mean, its root-mean-square (RMS)
+displacement equals its standard deviation:
+\[
+  \operatorname{Var}(X_n)=2Dt,
+  \qquad
+  \sqrt{\operatorname{E}[X_n^2]}=\sqrt{2Dt}.
+\]
+Thus the width of the position distribution grows in proportion to
+$\sqrt{t}$.
 
 \section{Exact Distribution and the Gaussian Limit}
 
@@ -229,8 +164,8 @@ later.
 \subsection{Diffusive Scaling and the Formal Continuum Limit}
 
 % Track the Taylor remainders and state the assumptions of the formal limit.
-Under the scaling \(h,\tau\to 0\) with \(h^2/(2\tau)\to D>0\), the limiting
-density \(u\) satisfies
+Under the scaling $h,\tau\to 0$ with $h^2/(2\tau)\to D>0$, the limiting
+density $u$ satisfies
 \[
   \frac{\partial u}{\partial t}
   = D\frac{\partial^2 u}{\partial x^2}.
@@ -260,8 +195,8 @@ density \(u\) satisfies
 
 \subsection{Mean-Square Displacement and Dimension}
 
-% Compare the mean-square displacement \(2dDt\) in dimension \(d\)
-% with the coordinate variance \(2Dt\).
+% Compare the mean-square displacement $2dDt$ in dimension $d$
+% with the coordinate variance $2Dt$.
 
 \subsection{Horizontal Projection of a Three-Dimensional Dye Cloud}
 
