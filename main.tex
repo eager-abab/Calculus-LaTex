@@ -113,7 +113,7 @@ Let $Y_n$ denote the displacement of the molecule during the $n-$th step, with
 \]
 
 Let $X_n$ denote the position of the molecule after $n$ steps, so $X_0=0$.
-The position after \(n\) steps satisfies
+The position after $n$ steps satisfies
 \[
   X_n = X_{n-1} + Y_n.
 \]
@@ -132,7 +132,7 @@ At each step, the displacements $+h$ and $-h$ are equally likely, so
   \operatorname{E}[Y_n] = \frac{1}{2}h + \frac{1}{2}(-h) = 0.
 \]
 
-Taking expectations in \(X_n=X_{n-1}+Y_n\) gives
+Taking expectations in $X_n=X_{n-1}+Y_n$ gives
 \[
   \operatorname{E}[X_n]
   = \operatorname{E}[X_{n-1}] + \operatorname{E}[Y_n]
@@ -142,8 +142,8 @@ Taking expectations in \(X_n=X_{n-1}+Y_n\) gives
 Since \(X_0=0\), the expected position is zero after any number of steps.
 
 To measure how far the distribution spreads around the origin, we compute
-the variance. Because \(\operatorname{E}[X_n]=0\), the variance is
-\(\operatorname{E}[X_n^2]\). Squaring the position recurrence and taking
+the variance. Because $\operatorname{E}[X_n]=0$, the variance is
+$\operatorname{E}[X_n^2]$. Squaring the position recurrence and taking
 expectations gives
 \[
   \operatorname{E}[X_n^2] = \operatorname{E}[X_{n-1}^2] + 2\operatorname{E}[X_{n-1}Y_n] + \operatorname{E}[Y_n^2].
@@ -168,33 +168,32 @@ The distribution therefore stays centered at the origin, and its variance grows 
 
 The variance measures the spread of the walk in units of length squared.
 To express this spread as a distance, we use the root-mean-square (RMS)
-displacement from the release point. Since \(\operatorname{E}[X_n]=0\),
-the RMS displacement equals the standard deviation of \(X_n\), so
+displacement from the release point. Since $\operatorname{E}[X_n]=0$,
+the RMS displacement equals the standard deviation of $X_n$, so
 \[
   \sqrt{\operatorname{E}[X_n^2]}
   = \sqrt{\operatorname{Var}(X_n)}
   = h\sqrt{n}.
 \]
 
-At the observation times \(t=n\tau\), substituting \(n=t/\tau\) gives
+At the observation times $t=n\tau$, substituting $n=t/\tau$ gives
 \[
   h\sqrt{n} = h\sqrt{\frac{t}{\tau}}
   = \frac{h}{\sqrt{\tau}}\sqrt{t}.
 \]
 
-Thus, the typical distance of a molecule from the release point grows in
-proportion to \(\sqrt{t}\).
+Thus, the typical distance of a molecule from the release point grows in proportion to $\sqrt{t}$.
 
 \subsection{The Diffusion Coefficient}
 
-Each step increases the position variance by \(h^2\) and takes time
-\(\tau\), so the variance grows at a rate of \(h^2/\tau\) per unit time.
-We define the diffusion coefficient \(D\) as half this rate:
+Each step increases the position variance by $h^2$ and takes time
+$\tau$, so the variance grows at a rate of $\frac{h^2}{\tau}$ per unit time.
+We define the diffusion coefficient $D$ as half this rate:
 \[
   D = \frac{h^2}{2\tau}.
 \]
 
-At the observation times \(t=n\tau\), the variance and the RMS displacement
+At the observation times $t=n\tau$, the variance and the RMS displacement
 can be written as
 \[
   \operatorname{Var}(X_n) = 2Dt,
@@ -202,7 +201,7 @@ can be written as
   \sqrt{\operatorname{E}[X_n^2]} = \sqrt{2Dt}.
 \]
 
-The units of \(D\) are length squared per unit time. A larger \(D\) gives a
+The units of $D$ are length squared per unit time. A larger $D$ gives a
 wider position distribution at the same elapsed time. This definition also
 matches the coefficient that appears in the diffusion equation derived
 later.
