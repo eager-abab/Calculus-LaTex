@@ -166,7 +166,46 @@ The distribution therefore stays centered at the origin, and its variance grows 
 
 \subsection{Root-Mean-Square Displacement and Square-Root Time Scaling}
 
+The variance measures the spread of the walk in units of length squared.
+To express this spread as a distance, we use the root-mean-square (RMS)
+displacement from the release point. Since \(\operatorname{E}[X_n]=0\),
+the RMS displacement equals the standard deviation of \(X_n\), so
+\[
+  \sqrt{\operatorname{E}[X_n^2]}
+  = \sqrt{\operatorname{Var}(X_n)}
+  = h\sqrt{n}.
+\]
+
+At the observation times \(t=n\tau\), substituting \(n=t/\tau\) gives
+\[
+  h\sqrt{n} = h\sqrt{\frac{t}{\tau}}
+  = \frac{h}{\sqrt{\tau}}\sqrt{t}.
+\]
+
+Thus, the typical distance of a molecule from the release point grows in
+proportion to \(\sqrt{t}\).
+
 \subsection{The Diffusion Coefficient}
+
+Each step increases the position variance by \(h^2\) and takes time
+\(\tau\), so the variance grows at a rate of \(h^2/\tau\) per unit time.
+We define the diffusion coefficient \(D\) as half this rate:
+\[
+  D = \frac{h^2}{2\tau}.
+\]
+
+At the observation times \(t=n\tau\), the variance and the RMS displacement
+can be written as
+\[
+  \operatorname{Var}(X_n) = 2Dt,
+  \qquad
+  \sqrt{\operatorname{E}[X_n^2]} = \sqrt{2Dt}.
+\]
+
+The units of \(D\) are length squared per unit time. A larger \(D\) gives a
+wider position distribution at the same elapsed time. This definition also
+matches the coefficient that appears in the diffusion equation derived
+later.
 
 \section{Exact Distribution and the Gaussian Limit}
 
