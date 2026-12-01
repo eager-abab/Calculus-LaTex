@@ -143,13 +143,95 @@ Thus the width of the position distribution grows in proportion to
 $\sqrt{t}$.
 
 \section{Exact Distribution and the Gaussian Limit}
-aaa
+The variance describes how widely the positions spread around the release
+point. To determine the shape of the distribution, we first compute the
+probability of each possible endpoint after $n$ steps.
 
 \subsection{Path Counting and the Binomial Law}
+Let $K_n$ count the right steps among the first $n$ steps. Each step is an
+independent Bernoulli trial with probability $1/2$ of moving right, so
+$K_n\sim\operatorname{Bin}(n,1/2)$. For a fixed value $k$ of $K_n$,
+there are $\binom{n}{k}$ ways to choose which steps go right. Each
+resulting path has probability $2^{-n}$, so
+\[
+  \Pr(K_n=k)=2^{-n}\binom{n}{k},
+  \qquad k=0,1,\ldots,n.
+\]
+
+The $K_n$ right steps and $n-K_n$ left steps give the endpoint
+\[
+  X_n=h[K_n-(n-K_n)]=h(2K_n-n).
+\]
 
 \subsection{Parity of Reachable Lattice Sites}
+If the walk ends at a site $jh$ with integer index $j$, then
+$X_n=jh$ and the number of right steps is $K_n=(j+n)/2$.
+Since $K_n$ must be an integer between $0$ and $n$, $j$ must have
+the same parity as $n$ and satisfy $|j|\le n$. The binomial law gives
+\begin{equation}
+  \label{eq:random-walk-endpoint-law}
+  \Pr(X_n=jh)=
+  \begin{cases}
+    2^{-n}\displaystyle\binom{n}{(j+n)/2},
+      & |j|\le n\ \text{and}\ j\equiv n\pmod{2},\\[0.5ex]
+    0, & \text{otherwise}.
+  \end{cases}
+\end{equation}
+
+At a fixed step count, the reachable sites are
+$-nh,(-n+2)h,\ldots,nh$, with spacing $2h$. In the continuous
+approximation, this spacing supplies the cell width for converting a
+density into the probability associated with a reachable site.
 
 \subsection{Stirling's Formula and the Central Taylor Expansion}
+To see how the binomial probabilities vary near their center $k=n/2$,
+we use Stirling's formula, which states that
+\[
+  m!\sim\sqrt{2\pi m}\left(\frac{m}{e}\right)^m
+  \qquad (m\to\infty),
+\]
+
+where $\sim$ means that the ratio of the two sides tends to one.
+Applying the formula to the three factorials and writing $p=k/n$ gives
+\[
+  \Pr(K_n=k)
+  =\frac{n!}{2^n k!(n-k)!}
+  \sim \frac{e^{-nF(p)}}{\sqrt{2\pi n p(1-p)}},
+  \qquad
+  F(p)=p\log(2p)+(1-p)\log\bigl(2(1-p)\bigr).
+\]
+
+The function $F$ comes from taking the logarithm of the power factor
+$2^{-n}n^n/[k^k(n-k)^{n-k}]$ after substituting $k=np$.
+The Stirling approximation is uniform for $p$ in any fixed closed
+subinterval of $(0,1)$, since $k$ and $n-k$ both grow at least
+proportionally to $n$ there.
+
+At the center, $F(1/2)=0$. Also,
+\[
+  F'(p)=\log\frac{p}{1-p},
+  \qquad
+  F''(p)=\frac{1}{p}+\frac{1}{1-p},
+\]
+
+so $F'(1/2)=0$ and $F''(1/2)=4$. Since $F(1-p)=F(p)$,
+the odd terms in the Taylor expansion about $1/2$ vanish. Therefore
+\[
+  F(1/2+s)=2s^2+O(s^4)
+  \qquad (s\to 0).
+\]
+
+Put $s=(k-n/2)/n$. For any fixed $C>0$, when $|k-n/2|\le C\sqrt{n}$,
+the exponent error $nO(s^4)$ is $O(1/n)$ and $p(1-p)$ tends uniformly
+to $1/4$. It follows that, uniformly over these integers $k$,
+\begin{equation}
+  \label{eq:central-binomial-approximation}
+  \Pr(K_n=k)
+  \sim \sqrt{\frac{2}{\pi n}}\,
+       \exp\left(-\frac{2(k-n/2)^2}{n}\right).
+\end{equation}
+The quadratic term in $F$ gives the Gaussian shape, and the
+square-root factors in Stirling's formula determine the prefactor.
 
 \subsection{Standardization and the de Moivre--Laplace Theorem}
 
