@@ -192,17 +192,35 @@ we use Stirling's formula, which states that
 \]
 
 where $\sim$ means that the ratio of the two sides tends to one.
-Applying the formula to the three factorials and writing $p=k/n$ gives
+In the quotient of the three factorials, the exponential factors
+cancel because $n=k+(n-k)$. The square-root factors and powers give
 \[
-  \Pr(K_n=k)
-  =\frac{n!}{2^n k!(n-k)!}
-  \sim \frac{e^{-nF(p)}}{\sqrt{2\pi n p(1-p)}},
-  \qquad
-  F(p)=p\log(2p)+(1-p)\log\bigl(2(1-p)\bigr).
+  \begin{aligned}
+    \Pr(K_n=k)
+    &= \frac{n!}{2^n k!(n-k)!} \\[0.5ex]
+    &\sim \sqrt{\frac{n}{2\pi k(n-k)}}\,
+          \frac{n^n}{2^n k^k(n-k)^{n-k}}.
+  \end{aligned}
 \]
 
-The function $F$ comes from taking the logarithm of the power factor
-$2^{-n}n^n/[k^k(n-k)^{n-k}]$ after substituting $k=np$.
+Set $p=k/n$. Substituting $k=np$ and $n-k=n(1-p)$ cancels the
+powers of $n$ in the second factor. Taking its logarithm gives
+\[
+  \begin{aligned}
+    \log\frac{n^n}{2^n k^k(n-k)^{n-k}}
+    &= -n\log 2-k\log p-(n-k)\log(1-p) \\
+    &= -nF(p),
+  \end{aligned}
+\]
+where
+\[
+  F(p)=p\log(2p)+(1-p)\log\bigl(2(1-p)\bigr).
+\]
+With the same substitution in the square-root factor, we obtain
+\[
+  \Pr(K_n=k)\sim
+  \frac{e^{-nF(p)}}{\sqrt{2\pi n p(1-p)}}.
+\]
 The Stirling approximation is uniform for $p$ in any fixed closed
 subinterval of $(0,1)$, since $k$ and $n-k$ both grow at least
 proportionally to $n$ there.
@@ -221,9 +239,19 @@ the odd terms in the Taylor expansion about $1/2$ vanish. Therefore
   \qquad (s\to 0).
 \]
 
-Put $s=(k-n/2)/n$. For any fixed $C>0$, when $|k-n/2|\le C\sqrt{n}$,
-the exponent error $nO(s^4)$ is $O(1/n)$ and $p(1-p)$ tends uniformly
-to $1/4$. It follows that, uniformly over these integers $k$,
+Set $s=p-1/2$. For any fixed $C>0$, restrict attention to the central
+range
+\[
+  \left|k-\frac n2\right|\le C\sqrt{n}.
+\]
+In this range, $s=O(n^{-1/2})$, so the Taylor remainder multiplied by
+$n$ is $O(n^{-1})$. The exponent is therefore
+\[
+  -nF(p)=-2ns^2+O(n^{-1})
+        =-\frac{2(k-n/2)^2}{n}+O(n^{-1}).
+\]
+Also, $p(1-p)$ tends uniformly to $1/4$. Combining these estimates gives,
+uniformly over the integers $k$ in the central range,
 \begin{equation}
   \label{eq:central-binomial-approximation}
   \Pr(K_n=k)
