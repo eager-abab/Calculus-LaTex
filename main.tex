@@ -212,15 +212,18 @@ powers of $n$ in the second factor. Taking its logarithm gives
     &= -nF(p),
   \end{aligned}
 \]
+
 where
 \[
   F(p)=p\log(2p)+(1-p)\log\bigl(2(1-p)\bigr).
 \]
+
 With the same substitution in the square-root factor, we obtain
 \[
   \Pr(K_n=k)\sim
   \frac{e^{-nF(p)}}{\sqrt{2\pi n p(1-p)}}.
 \]
+
 The Stirling approximation is uniform for $p$ in any fixed closed
 subinterval of $(0,1)$, since $k$ and $n-k$ both grow at least
 proportionally to $n$ there.
@@ -244,12 +247,14 @@ range
 \[
   \left|k-\frac n2\right|\le C\sqrt{n}.
 \]
+
 In this range, $s=O(n^{-1/2})$, so the Taylor remainder multiplied by
 $n$ is $O(n^{-1})$. The exponent is therefore
 \[
   -nF(p)=-2ns^2+O(n^{-1})
         =-\frac{2(k-n/2)^2}{n}+O(n^{-1}).
 \]
+
 Also, $p(1-p)$ tends uniformly to $1/4$. Combining these estimates gives,
 uniformly over the integers $k$ in the central range,
 \begin{equation}
@@ -258,6 +263,7 @@ uniformly over the integers $k$ in the central range,
   \sim \sqrt{\frac{2}{\pi n}}\,
        \exp\left(-\frac{2(k-n/2)^2}{n}\right).
 \end{equation}
+
 The quadratic term in $F$ gives the Gaussian shape, and the
 square-root factors in Stirling's formula determine the prefactor.
 
