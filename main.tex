@@ -204,30 +204,34 @@ of $e$ cancel because $n=k+(n-k)$. The remaining factors give
 \[
   \begin{aligned}
     \Pr(K_n=k)
-    &= \frac{n!}{2^n k!(n-k)!}
+    &= \frac{n!}{2^n k!(n-k)!} \\[0.5ex]
     &\sim \sqrt{\frac{n}{2\pi k(n-k)}}\,
           \frac{n^n}{2^n k^k(n-k)^{n-k}}.
   \end{aligned}
 \]
 
-Set $p=k/n$. Substituting $k=np$ and $n-k=n(1-p)$ cancels the
-powers of $n$ in the second factor. We take its logarithm to turn the
-large powers into multiples of logarithms and collect the terms
-proportional to $n$. This gives
+Set $p=k/n$ with $0<p<1$. Substituting $k=np$ and $n-k=n(1-p)$.
+
+Taking the logarithm brings down the exponents and lets us factor
+out $-n$.
 \[
   \begin{aligned}
     \log\frac{n^n}{2^n k^k(n-k)^{n-k}}
-    &= -n\log 2-k\log p-(n-k)\log(1-p) \\
-    &= -nF(p),
+    &= \log\frac{n^n}{2^n n^n p^{np}(1-p)^{n(1-p)}} \\[0.5ex]
+    &= \log\frac{1}{2^n p^{np}(1-p)^{n(1-p)}}\\
+    &= \log\frac{1}{2^n p^{np}(1-p)^{n(1-p)}}\\
+    &= -n\log 2-np\log p-n(1-p)\log(1-p) \\
+    &= -n\bigl[\log 2+p\log p+(1-p)\log(1-p)\bigr].
   \end{aligned}
 \]
 
-where
+Define
 \[
-  F(p)=p\log(2p)+(1-p)\log\bigl(2(1-p)\bigr) \qquad 0<p<1
+  F(p)=\log 2+p\log p+(1-p)\log(1-p).
 \]
 
-With the same substitution in the square-root factor, we obtain
+The second factor is therefore $e^{-nF(p)}$. Writing the square-root
+factor in terms of $p$ as well gives
 \[
   \Pr(K_n=k)\sim
   \frac{e^{-nF(p)}}{\sqrt{2\pi n p(1-p)}}.
