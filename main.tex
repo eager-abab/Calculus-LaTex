@@ -105,25 +105,25 @@ quickly they widen.
 \subsection{Independent Steps and Position}
 We model the motion of a dye molecule along one axis, with the release point
 at $X_0=0$. Every $\tau>0$ units of time, the molecule takes an independent
-step of length $h>0$ to the left or right. If $Y_k$ is the signed displacement
-of step $k$, then
+step of length $h>0$ to the left or right. If $Y_i$ is the signed displacement
+of step $i$, then
 \[
-  \Pr(Y_k=h)=\Pr(Y_k=-h)=\tfrac12.
+  \Pr(Y_i=h)=\Pr(Y_i=-h)=\tfrac12.
 \]
 At time $t=n\tau$, its position is
 \[
-  X_n=X_{n-1}+Y_n=\sum_{k=1}^{n}Y_k.
+  X_n=X_{n-1}+Y_n=\sum_{i=1}^{n}Y_i.
 \]
 
 \subsection{Mean and Variance}
-By symmetry, $\operatorname{E}[Y_k]=0$. Since $Y_k^2=h^2$,
-$\operatorname{Var}(Y_k)=h^2$. Linearity of expectation and independence
+By symmetry, $\operatorname{E}[Y_i]=0$. Since $Y_i^2=h^2$,
+$\operatorname{Var}(Y_i)=h^2$. Linearity of expectation and independence
 of the steps give
 \[
   \operatorname{E}[X_n]=0,
   \qquad
   \operatorname{Var}(X_n)
-  =\sum_{k=1}^{n}\operatorname{Var}(Y_k)=nh^2.
+  =\sum_{i=1}^{n}\operatorname{Var}(Y_i)=nh^2.
 \]
 
 The distribution stays centered at the release point as its variance
@@ -189,11 +189,11 @@ density into the probability associated with a reachable site.
 
 \subsection{Stirling's Formula and the Central Taylor Expansion}
 Equation~\eqref{eq:random-walk-endpoint-law} expresses each reachable
-endpoint probability as a binomial probability. To see how these
-probabilities vary across the likely endpoints as $n$ grows, we work
-with the right-step count $k$ and focus on values near its center $n/2$.
-We use Stirling's formula to separate the powers in the factorials from
-their square-root factors. The formula states that
+endpoint probability as a binomial probability. We use Stirling's
+formula to approximate it for large $n$.
+
+Stirling's formula separates the powers in the factorials from their
+square-root factors. It states that
 \[
   m!\sim\sqrt{2\pi m}\left(\frac{m}{e}\right)^m
   \qquad (m\to\infty),
@@ -219,8 +219,6 @@ out $-n$.
     \log\frac{n^n}{2^n k^k(n-k)^{n-k}}
     &= \log\frac{n^n}{2^n n^n p^{np}(1-p)^{n(1-p)}} \\[0.5ex]
     &= \log\frac{1}{2^n p^{np}(1-p)^{n(1-p)}}\\
-    &= \log\frac{1}{2^n p^{np}(1-p)^{n(1-p)}}\\
-    &= -n\log 2-np\log p-n(1-p)\log(1-p) \\
     &= -n\bigl[\log 2+p\log p+(1-p)\log(1-p)\bigr].
   \end{aligned}
 \]
@@ -241,11 +239,11 @@ The Stirling approximation is uniform for $p$ in any fixed closed
 subinterval of $(0,1)$, since $k$ and $n-k$ both grow at least
 proportionally to $n$ there.
 
-The factor $e^{-nF(p)}$ describes how the probability is suppressed by
-a departure from the center. At $p=1/2$, $F(1/2)=0$ and the factor is
-one. A larger value of $F(p)$ makes the factor smaller. To determine
-how quickly it falls near the center, we find the first nonzero term
-in the Taylor expansion of $F$. The first two derivatives are
+The right-step count is symmetric about $n/2$ because left and right
+are equally likely. This center corresponds to the release point and
+to $p=1/2$. There $F(1/2)=0$, so the factor $e^{-nF(p)}$ equals one.
+To see how quickly this factor falls away from the center, we expand
+$F$ about $p=1/2$. The first two derivatives are
 \[
   F'(p)=\log\frac{p}{1-p},
   \qquad
