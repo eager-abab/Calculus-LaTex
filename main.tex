@@ -139,13 +139,16 @@ displacement equals its standard deviation:
   \qquad
   \sqrt{\operatorname{E}[X_n^2]}=\sqrt{2Dt}.
 \]
+
 Thus the width of the position distribution grows in proportion to
 $\sqrt{t}$.
 
 \section{Exact Distribution and the Gaussian Limit}
 The variance describes how widely the positions spread around the release
-point. To determine the shape of the distribution, we first compute the
-probability of each possible endpoint after $n$ steps.
+point. To determine the shape of the distribution, we count the paths
+that end at each reachable site. We then approximate those probabilities
+for large $n$ and use the spacing between sites to pass from the discrete
+distribution to a continuous density.
 
 \subsection{Path Counting and the Binomial Law}
 Let $K_n$ count the right steps among the first $n$ steps. Each step is an
@@ -164,8 +167,9 @@ The $K_n$ right steps and $n-K_n$ left steps give the endpoint
 \]
 
 \subsection{Parity of Reachable Lattice Sites}
-If the walk ends at a site $jh$ with integer index $j$, then
-$X_n=jh$ and the number of right steps is $K_n=(j+n)/2$.
+The relation between $X_n$ and $K_n$ lets us express the binomial law in
+terms of the endpoint. If the walk ends at a site $jh$ with integer
+index $j$, then $X_n=jh$ and the number of right steps is $K_n=(j+n)/2$.
 Since $K_n$ must be an integer between $0$ and $n$, $j$ must have
 the same parity as $n$ and satisfy $|j|\le n$. The binomial law gives
 \begin{equation}
@@ -184,27 +188,32 @@ approximation, this spacing supplies the cell width for converting a
 density into the probability associated with a reachable site.
 
 \subsection{Stirling's Formula and the Central Taylor Expansion}
-To see how the binomial probabilities vary near their center $k=n/2$,
-we use Stirling's formula, which states that
+Equation~\eqref{eq:random-walk-endpoint-law} expresses each reachable
+endpoint probability as a binomial probability. To see how these
+probabilities vary across the likely endpoints as $n$ grows, we work
+with the right-step count $k$ and focus on values near its center $n/2$.
+We use Stirling's formula to separate the powers in the factorials from
+their square-root factors. The formula states that
 \[
   m!\sim\sqrt{2\pi m}\left(\frac{m}{e}\right)^m
   \qquad (m\to\infty),
 \]
 
-where $\sim$ means that the ratio of the two sides tends to one.
-In the quotient of the three factorials, the exponential factors
-cancel because $n=k+(n-k)$. The square-root factors and powers give
+In the quotient of the three factorials, the factors involving powers
+of $e$ cancel because $n=k+(n-k)$. The remaining factors give
 \[
   \begin{aligned}
     \Pr(K_n=k)
-    &= \frac{n!}{2^n k!(n-k)!} \\[0.5ex]
+    &= \frac{n!}{2^n k!(n-k)!}
     &\sim \sqrt{\frac{n}{2\pi k(n-k)}}\,
           \frac{n^n}{2^n k^k(n-k)^{n-k}}.
   \end{aligned}
 \]
 
 Set $p=k/n$. Substituting $k=np$ and $n-k=n(1-p)$ cancels the
-powers of $n$ in the second factor. Taking its logarithm gives
+powers of $n$ in the second factor. We take its logarithm to turn the
+large powers into multiples of logarithms and collect the terms
+proportional to $n$. This gives
 \[
   \begin{aligned}
     \log\frac{n^n}{2^n k^k(n-k)^{n-k}}
@@ -215,7 +224,7 @@ powers of $n$ in the second factor. Taking its logarithm gives
 
 where
 \[
-  F(p)=p\log(2p)+(1-p)\log\bigl(2(1-p)\bigr).
+  F(p)=p\log(2p)+(1-p)\log\bigl(2(1-p)\bigr) \qquad 0<p<1
 \]
 
 With the same substitution in the square-root factor, we obtain
@@ -228,28 +237,45 @@ The Stirling approximation is uniform for $p$ in any fixed closed
 subinterval of $(0,1)$, since $k$ and $n-k$ both grow at least
 proportionally to $n$ there.
 
-At the center, $F(1/2)=0$. Also,
+The factor $e^{-nF(p)}$ describes how the probability is suppressed by
+a departure from the center. At $p=1/2$, $F(1/2)=0$ and the factor is
+one. A larger value of $F(p)$ makes the factor smaller. To determine
+how quickly it falls near the center, we find the first nonzero term
+in the Taylor expansion of $F$. The first two derivatives are
 \[
   F'(p)=\log\frac{p}{1-p},
   \qquad
   F''(p)=\frac{1}{p}+\frac{1}{1-p},
 \]
 
-so $F'(1/2)=0$ and $F''(1/2)=4$. Since $F(1-p)=F(p)$,
-the odd terms in the Taylor expansion about $1/2$ vanish. Therefore
+so $F'(1/2)=0$ and $F''(1/2)=4$. Set $s=p-1/2$. Since
+$F(1/2+s)=F(1/2-s)$, the expansion is even in $s$, so
+$F^{(3)}(1/2)=0$ as well. The Taylor expansion through degree three
+then gives
 \[
-  F(1/2+s)=2s^2+O(s^4)
-  \qquad (s\to 0).
+  \begin{aligned}
+    F\left(\tfrac12+s\right)
+    &= F\left(\tfrac12\right)+F'\left(\tfrac12\right)s
+       +\frac{F''(\tfrac12)}{2!}s^2
+       +\frac{F^{(3)}(\tfrac12)}{3!}s^3+O(s^4) \\
+    &= \frac{4}{2!}s^2+O(s^4)
+     = 2s^2+O(s^4).
+  \end{aligned}
 \]
 
-Set $s=p-1/2$. For any fixed $C>0$, restrict attention to the central
-range
+The approximation is most useful when the distance from the center is
+measured in standard deviations. Since $K_n$ is binomial with success
+probability $1/2$, its variance is $n/4$ and its standard deviation is
+$\sqrt{n}/2$. To cover any fixed number of standard deviations, take a
+fixed $C>0$ and consider the range
 \[
   \left|k-\frac n2\right|\le C\sqrt{n}.
 \]
 
 In this range, $s=O(n^{-1/2})$, so the Taylor remainder multiplied by
-$n$ is $O(n^{-1})$. The exponent is therefore
+$n$ is $O(n^{-1})$. The quadratic term stays bounded as $n$ grows and
+captures the variation of the exponent across this range. Substituting
+the expression for $s$ gives
 \[
   -nF(p)=-2ns^2+O(n^{-1})
         =-\frac{2(k-n/2)^2}{n}+O(n^{-1}).
@@ -268,8 +294,19 @@ The quadratic term in $F$ gives the Gaussian shape, and the
 square-root factors in Stirling's formula determine the prefactor.
 
 \subsection{Standardization and the de Moivre--Laplace Theorem}
+The exponent in \eqref{eq:central-binomial-approximation} depends on
+how far $k$ lies from its center on the scale of $\sqrt n$. We now
+measure that distance in standard deviations to put the exponent
+in the standard normal form. For the endpoint $X_n$, this means dividing
+by its standard deviation $h\sqrt n$. The spacing $2h$ then becomes
+$2/\sqrt n$ in standardized units and tends to zero as $n$ grows.
 
 \subsection{From Lattice Probabilities to a Density by Riemann Sums}
+The central approximation describes the probability at a single
+reachable site. To find the probability of a fixed interval in the
+standardized coordinate, we add the probabilities at all reachable
+sites in that interval. The spacing from the preceding subsection
+serves as the mesh width when we write this sum as a Riemann sum.
 
 \section{Derivation of the Diffusion Equation}
 
