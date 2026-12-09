@@ -166,6 +166,14 @@ The $K_n$ right steps and $n-K_n$ left steps give the endpoint
   X_n=h[K_n-(n-K_n)]=h(2K_n-n).
 \]
 
+Since the standard deviation of $X_n$ is $h\sqrt n$, the relation
+between the two variables gives
+\[
+  \operatorname{SD}(K_n)
+  =\frac{\operatorname{SD}(X_n)}{2h}
+  =\frac{\sqrt n}{2}.
+\]
+
 \subsection{Parity of Reachable Lattice Sites}
 The relation between $X_n$ and $K_n$ lets us express the binomial law in
 terms of the endpoint. If the walk ends at a site $jh$ with integer
@@ -188,103 +196,115 @@ approximation, this spacing supplies the cell width for converting a
 density into the probability associated with a reachable site.
 
 \subsection{Stirling's Formula and the Central Taylor Expansion}
-Equation~\eqref{eq:random-walk-endpoint-law} expresses each reachable
-endpoint probability as a binomial probability. We use Stirling's
-formula to approximate it for large $n$.
-
-Stirling's formula separates the powers in the factorials from their
-square-root factors. It states that
+We approximate the binomial probability in
+\eqref{eq:random-walk-endpoint-law} using Stirling's formula
 \[
   m!\sim\sqrt{2\pi m}\left(\frac{m}{e}\right)^m
   \qquad (m\to\infty),
 \]
 
-In the quotient of the three factorials, the factors involving powers
-of $e$ cancel because $n=k+(n-k)$. The remaining factors give
+Applying it to the three factorials gives
 \[
   \begin{aligned}
     \Pr(K_n=k)
-    &= \frac{n!}{2^n k!(n-k)!} \\[0.5ex]
+    &= \frac{n!}{2^n k!(n-k)!}
     &\sim \sqrt{\frac{n}{2\pi k(n-k)}}\,
           \frac{n^n}{2^n k^k(n-k)^{n-k}}.
   \end{aligned}
 \]
 
-Set $p=k/n$ with $0<p<1$. Substituting $k=np$ and $n-k=n(1-p)$.
+Let $p$ be the fraction of the $n$ steps that go right along a path.
+\[
+  p=\frac{k}{n} ,\qquad 0<p<1.
+\]
 
-Taking the logarithm brings down the exponents and lets us factor
-out $-n$.
+Taking logarithms of the exponential factor gives
 \[
   \begin{aligned}
     \log\frac{n^n}{2^n k^k(n-k)^{n-k}}
-    &= \log\frac{n^n}{2^n n^n p^{np}(1-p)^{n(1-p)}} \\[0.5ex]
     &= \log\frac{1}{2^n p^{np}(1-p)^{n(1-p)}}\\
-    &= -n\bigl[\log 2+p\log p+(1-p)\log(1-p)\bigr].
+    &= -n\bigl[\log 2+p\log p+(1-p)\log(1-p)\bigr]\\
+    &= -nF(p).
   \end{aligned}
 \]
 
-Define
+Define the function $F$ of the proportion $p$ of right steps by
 \[
   F(p)=\log 2+p\log p+(1-p)\log(1-p).
 \]
 
-The second factor is therefore $e^{-nF(p)}$. Writing the square-root
-factor in terms of $p$ as well gives
+The $\log 2$ term comes from the path probability $2^{-n}$, since each
+step direction has probability $1/2$. At the balanced fraction $p=1/2$,
+the logarithmic terms cancel and $F(1/2)=0$. For a given right-step
+fraction, $F(p)$ gives the decay rate of the exponential factor.
+
 \[
-  \Pr(K_n=k)\sim
-  \frac{e^{-nF(p)}}{\sqrt{2\pi n p(1-p)}}.
+  \Pr(K_n=k)
+  \sim \sqrt{\frac{n}{2\pi k(n-k)}}\,e^{-nF(p)}
+  = \frac{e^{-nF(p)}}{\sqrt{2\pi n p(1-p)}}.
 \]
 
 The Stirling approximation is uniform for $p$ in any fixed closed
 subinterval of $(0,1)$, since $k$ and $n-k$ both grow at least
 proportionally to $n$ there.
 
-The right-step count is symmetric about $n/2$ because left and right
-are equally likely. This center corresponds to the release point and
-to $p=1/2$. There $F(1/2)=0$, so the factor $e^{-nF(p)}$ equals one.
-To see how quickly this factor falls away from the center, we expand
-$F$ about $p=1/2$. The first two derivatives are
+The right-step count is symmetric about $n/2$, which corresponds to
+the release point and to $p=1/2$. To see how the factor $e^{-nF(p)}$
+falls away from this center, we expand $F$ in the deviation
 \[
-  F'(p)=\log\frac{p}{1-p},
-  \qquad
+  s=p-\frac12=\frac{k-n/2}{n}.
+\]
+
+The symmetry of $F$ about $1/2$ makes the odd Taylor terms vanish.
+The second derivative gives the quadratic coefficient.
+\[
   F''(p)=\frac{1}{p}+\frac{1}{1-p},
+  \qquad F''(1/2)=4.
 \]
 
-so $F'(1/2)=0$ and $F''(1/2)=4$. Set $s=p-1/2$. Since
-$F(1/2+s)=F(1/2-s)$, the expansion is even in $s$, so
-$F^{(3)}(1/2)=0$ as well. The Taylor expansion through degree three
-then gives
+The expansion through degree three is therefore
 \[
-  \begin{aligned}
-    F\left(\tfrac12+s\right)
-    &= F\left(\tfrac12\right)+F'\left(\tfrac12\right)s
-       +\frac{F''(\tfrac12)}{2!}s^2
-       +\frac{F^{(3)}(\tfrac12)}{3!}s^3+O(s^4) \\
-    &= \frac{4}{2!}s^2+O(s^4)
-     = 2s^2+O(s^4).
-  \end{aligned}
+  F\left(\tfrac12+s\right)=\frac{4}{2!}s^2+O(s^4)
+  =2s^2+O(s^4).
 \]
 
-The approximation is most useful when the distance from the center is
-measured in standard deviations. Since $K_n$ is binomial with success
-probability $1/2$, its variance is $n/4$ and its standard deviation is
-$\sqrt{n}/2$. To cover any fixed number of standard deviations, take a
-fixed $C>0$ and consider the range
+To use this expansion in the probability formula, we must check the
+remainder after multiplication by $n$. The natural scale for the
+distance from $n/2$ is the standard deviation $\sqrt n/2$ of $K_n$.
+For any fixed $C>0$, the range within $2C$ standard deviations satisfies
 \[
   \left|k-\frac n2\right|\le C\sqrt{n}.
 \]
 
-In this range, $s=O(n^{-1/2})$, so the Taylor remainder multiplied by
-$n$ is $O(n^{-1})$. The quadratic term stays bounded as $n$ grows and
-captures the variation of the exponent across this range. Substituting
-the expression for $s$ gives
+In the proportion $p$, this range shrinks toward $1/2$. More precisely,
 \[
-  -nF(p)=-2ns^2+O(n^{-1})
-        =-\frac{2(k-n/2)^2}{n}+O(n^{-1}).
+  |s|\le\frac{C}{\sqrt n},
+  \qquad
+  ns^2\le C^2,
+  \qquad
+  ns^4\le\frac{C^4}{n}.
 \]
 
-Also, $p(1-p)$ tends uniformly to $1/4$. Combining these estimates gives,
-uniformly over the integers $k$ in the central range,
+The quadratic contribution can therefore remain of order one, while
+the remainder tends to zero throughout the range. The constant $C$
+sets how many standard deviations we cover. For each fixed $C$, the
+same bounds apply to every $k$ in that range. The exponent in terms of
+the right-step count is
+\[
+  \begin{aligned}
+    -nF(p)&=-2ns^2+O(n^{-1}) \\
+          &=-\frac{2(k-n/2)^2}{n}+O(n^{-1}).
+  \end{aligned}
+\]
+
+The error in the exponent produces a multiplicative factor tending
+uniformly to one. In the square-root factor, we use
+\[
+  p(1-p)=\frac14-s^2\longrightarrow\frac14.
+\]
+
+This limit is also uniform. Combining the estimates gives, uniformly
+over the integers $k$ in the central range,
 \begin{equation}
   \label{eq:central-binomial-approximation}
   \Pr(K_n=k)
