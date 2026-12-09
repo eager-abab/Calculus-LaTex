@@ -163,7 +163,7 @@ that end at each reachable site. We then approximate those probabilities
 for large $n$ and use the spacing between sites to pass from the discrete
 distribution to a continuous density.
 
-\subsection{Path Counting and the Binomial Law}
+\subsection{The Binomial Law and Reachable Endpoints}
 Let $K_n$ count the right steps among the first $n$ steps. Each step is an
 independent Bernoulli trial with probability $1/2$ of moving right, so
 $K_n\sim\operatorname{Bin}(n,1/2)$. For a fixed value $k$ of $K_n$,
@@ -174,25 +174,24 @@ resulting path has probability $2^{-n}$, so
   \qquad k=0,1,\ldots,n.
 \]
 
+As a sum of $n$ independent Bernoulli variables with success probability
+$1/2$, $K_n$ has mean, variance, and standard deviation
+\[
+  \operatorname{E}[K_n]=\frac{n}{2},
+  \qquad
+  \operatorname{Var}(K_n)=\frac{n}{4},
+  \qquad
+  \operatorname{SD}(K_n)=\frac{\sqrt n}{2}.
+\]
+
 The $K_n$ right steps and $n-K_n$ left steps give the endpoint
 \[
   X_n=h[K_n-(n-K_n)]=h(2K_n-n).
 \]
 
-Since the standard deviation of $X_n$ is $h\sqrt n$, the relation
-between the two variables gives
-\[
-  \operatorname{SD}(K_n)
-  =\frac{\operatorname{SD}(X_n)}{2h}
-  =\frac{\sqrt n}{2}.
-\]
-
-\subsection{Parity of Reachable Lattice Sites}
-The relation between $X_n$ and $K_n$ lets us express the binomial law in
-terms of the endpoint. If the walk ends at a site $jh$ with integer
-index $j$, then $X_n=jh$ and the number of right steps is $K_n=(j+n)/2$.
-Since $K_n$ must be an integer between $0$ and $n$, $j$ must have
-the same parity as $n$ and satisfy $|j|\le n$. The binomial law gives
+For an integer $j$, the endpoint $jh$ requires exactly $(j+n)/2$ right
+steps. This count is an integer between $0$ and $n$ precisely when $j$
+has the same parity as $n$ and $|j|\le n$. The binomial law then gives
 \begin{equation}
   \label{eq:random-walk-endpoint-law}
   \Pr(X_n=jh)=
