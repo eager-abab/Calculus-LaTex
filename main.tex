@@ -9,6 +9,9 @@
 \usepackage{amsmath}
 \usepackage{xcolor}
 \usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[labelfont=bf,labelsep=period,font=small]{caption}
 \usepackage[hidelinks]{hyperref}
 
 \newcommand{\reporttitle}{%
@@ -76,7 +79,17 @@ the release point gradually fades as the colored region spreads outward.
 The transition from colored to clear water also becomes more gradual.
 How can we describe this change quantitatively? We want to explore what
 concentration profile develops as the dye spreads and how the width of
-that profile grows over time.
+that profile grows over time. Figure~\ref{fig:ink-diffusion} shows
+red dye spreading in water inside a glass beaker.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.37\linewidth,trim=60bp 90bp 60bp 320bp,clip]{figures/red-ink-diffusion.jpg}
+  \caption{Red dye spreading in a glass beaker of water.
+    Cropped frame from \href{https://commons.wikimedia.org/wiki/File:Rea\%C3\%A7\%C3\%A3o_Qu\%C3\%ADmica.webm}{Karl Az's video on Wikimedia Commons}
+    (\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}).}
+  \label{fig:ink-diffusion}
+\end{figure}
 
 \subsection{Research Question}
 How does the microscopic motion of individual dye molecules give rise to the
@@ -223,21 +236,18 @@ Taking logarithms of the exponential factor gives
   \begin{aligned}
     \log\frac{n^n}{2^n k^k(n-k)^{n-k}}
     &= \log\frac{1}{2^n p^{np}(1-p)^{n(1-p)}}\\
-    &= -n\bigl[\log 2+p\log p+(1-p)\log(1-p)\bigr]\\
-    &= -nF(p).
+    &= -n\bigl[\log 2+p\log p+(1-p)\log(1-p)\bigr]
   \end{aligned}
 \]
 
 Define the function $F$ of the proportion $p$ of right steps by
 \[
-  F(p)=\log 2+p\log p+(1-p)\log(1-p).
+  F(p)=\log 2+p\log p+(1-p)\log(1-p),
 \]
 
-The $\log 2$ term comes from the path probability $2^{-n}$, since each
-step direction has probability $1/2$. At the balanced fraction $p=1/2$,
-the logarithmic terms cancel and $F(1/2)=0$. For a given right-step
-fraction, $F(p)$ gives the decay rate of the exponential factor.
+which gives the decay rate of the exponetial factor.
 
+Then we can write the binomial probability in the form
 \[
   \Pr(K_n=k)
   \sim \sqrt{\frac{n}{2\pi k(n-k)}}\,e^{-nF(p)}
@@ -250,10 +260,7 @@ proportionally to $n$ there.
 
 The right-step count is symmetric about $n/2$, which corresponds to
 the release point and to $p=1/2$. To see how the factor $e^{-nF(p)}$
-falls away from this center, we expand $F$ in the deviation
-\[
-  s=p-\frac12=\frac{k-n/2}{n}.
-\]
+falls away from this center, we expand $F(p)$ about $p=1/2$.
 
 The symmetry of $F$ about $1/2$ makes the odd Taylor terms vanish.
 The second derivative gives the quadratic coefficient.
@@ -264,12 +271,32 @@ The second derivative gives the quadratic coefficient.
 
 The expansion through degree three is therefore
 \[
-  F\left(\tfrac12+s\right)=\frac{4}{2!}s^2+O(s^4)
-  =2s^2+O(s^4).
+  \begin{aligned}
+    F(p)&=\frac{4}{2!}\left(p-\tfrac12\right)^2
+          +O\!\left(\left(p-\tfrac12\right)^4\right)\\
+        &=2\left(p-\tfrac12\right)^2
+          +O\!\left(\left(p-\tfrac12\right)^4\right).
+  \end{aligned}
 \]
 
+Figure~\ref{fig:central-taylor} shows where the quadratic term closely
+follows $F(p)$ and where the two curves begin to separate.
+
+\begin{figure}[!htbp]
+  \centering
+  \input{figures/central-taylor.tex}
+  \caption{Quadratic approximation of $F(p)$ near the center.
+    The solid curve is $F(p)$, and the dashed curve is the quadratic
+    Taylor term about $p=1/2$.}
+  \label{fig:central-taylor}
+\end{figure}
+
 To use this expansion in the probability formula, we must check the
-remainder after multiplication by $n$. The natural scale for the
+remainder after multiplication by $n$. Write the deviation as
+\[
+  s=p-\frac12=\frac{k-n/2}{n}.
+\]
+The natural scale for the
 distance from $n/2$ is the standard deviation $\sqrt n/2$ of $K_n$.
 For any fixed $C>0$, the range within $2C$ standard deviations satisfies
 \[
@@ -300,11 +327,12 @@ the right-step count is
 The error in the exponent produces a multiplicative factor tending
 uniformly to one. In the square-root factor, we use
 \[
-  p(1-p)=\frac14-s^2\longrightarrow\frac14.
+  \sqrt{2\pi n p(1-p)}=\sqrt{2\pi n\left(\frac14-s^2\right)}
+  =\sqrt{\frac{\pi n}{2}}\sqrt{1-4s^2}.
 \]
 
-This limit is also uniform. Combining the estimates gives, uniformly
-over the integers $k$ in the central range,
+The factor $\sqrt{1-4s^2}$ tends uniformly to one. Combining the
+estimates gives, uniformly over the integers $k$ in the central range,
 \begin{equation}
   \label{eq:central-binomial-approximation}
   \Pr(K_n=k)
@@ -317,18 +345,117 @@ square-root factors in Stirling's formula determine the prefactor.
 
 \subsection{Standardization and the de Moivre--Laplace Theorem}
 The exponent in \eqref{eq:central-binomial-approximation} depends on
-how far $k$ lies from its center on the scale of $\sqrt n$. We now
-measure that distance in standard deviations to put the exponent
-in the standard normal form. For the endpoint $X_n$, this means dividing
-by its standard deviation $h\sqrt n$. The spacing $2h$ then becomes
-$2/\sqrt n$ in standardized units and tends to zero as $n$ grows.
+how far $k$ lies from its center. To measure this distance in standard
+deviations, we standardize the right-step count. By the relation between
+$K_n$ and $X_n$, this also standardizes the endpoint.
+\[
+  Z_n=\frac{K_n-n/2}{\sqrt n/2}
+     =\frac{X_n}{h\sqrt n}.
+\]
+Write $z_k$ for the value of $Z_n$ when $K_n=k$. Consecutive values of
+$k$ give consecutive reachable points in the standardized coordinate.
+\[
+  z_k=\frac{2k-n}{\sqrt n},
+  \qquad
+  \Delta z_n=z_{k+1}-z_k=\frac{2}{\sqrt n}.
+\]
+The Gaussian exponent and the prefactor in
+\eqref{eq:central-binomial-approximation} become
+\[
+  -\frac{2(k-n/2)^2}{n}=-\frac{z_k^2}{2},
+  \qquad
+  \sqrt{\frac{2}{\pi n}}=\frac{\Delta z_n}{\sqrt{2\pi}}.
+\]
+Consequently, the probability at a reachable point is asymptotic to
+the standard normal density there times the lattice spacing.
+\begin{equation}
+  \label{eq:standardized-lattice-probability}
+  \Pr(Z_n=z_k)\sim \varphi(z_k)\,\Delta z_n,
+  \qquad
+  \varphi(z)=\frac{1}{\sqrt{2\pi}}e^{-z^2/2}.
+\end{equation}
+This estimate is uniform over the reachable points in any fixed
+bounded interval. Indeed, a bound on $|z_k|$ gives a bound on
+$|k-n/2|$ on the scale of $\sqrt n$, as required in the preceding
+subsection.
+
+The symmetric de Moivre--Laplace theorem states that $Z_n$ converges
+in distribution to a standard normal variable. Equivalently, for
+each real $b$,
+\begin{equation}
+  \label{eq:de-moivre-laplace}
+  \lim_{n\to\infty}\Pr(Z_n\le b)
+  =\int_{-\infty}^{b}\varphi(z)\,dz.
+\end{equation}
+To prove this, we first sum \eqref{eq:standardized-lattice-probability}
+over a bounded interval and then control the probability outside it.
 
 \subsection{From Lattice Probabilities to a Density by Riemann Sums}
-The central approximation describes the probability at a single
-reachable site. To find the probability of a fixed interval in the
-standardized coordinate, we add the probabilities at all reachable
-sites in that interval. The spacing from the preceding subsection
-serves as the mesh width when we write this sum as a Riemann sum.
+Fix a bounded interval $[a,b]$. Its probability is the sum of the
+probabilities at the reachable points it contains. The mesh
+$\Delta z_n$ tends to zero, so replacing each point probability by
+the corresponding rectangle of height $\varphi(z_k)$ gives a
+Riemann sum (Figure~\ref{fig:gaussian-riemann-sum}).
+\[
+  \begin{aligned}
+    \Pr(a\le Z_n\le b)
+      &=\sum_{a\le z_k\le b}\Pr(Z_n=z_k)\\
+      &=\sum_{a\le z_k\le b}\varphi(z_k)\,\Delta z_n+o(1)\\
+      &\longrightarrow \int_a^b\varphi(z)\,dz.
+  \end{aligned}
+\]
+
+\begin{figure}[!htbp]
+  \centering
+  \input{figures/gaussian-riemann-sum.tex}
+  \caption{Gaussian density and lattice rectangles for a walk of
+    $n=16$ steps. The displayed cells are centered at the reachable
+    points from $-1.5$ to $1.5$. Each rectangle has width $\Delta z_n=0.5$.
+    Its height is the density at its center, and its area approximates
+    the probability at that lattice point.}
+  \label{fig:gaussian-riemann-sum}
+\end{figure}
+The sum of the errors tends to zero because the relative error in
+\eqref{eq:standardized-lattice-probability} tends uniformly to zero
+on $[a,b]$ and the Riemann sums stay bounded. This is where the spacing
+of the reachable sites matters. It is the width of each rectangle
+whose area approximates one point probability.
+
+To pass from a bounded interval to the cumulative probability at
+$b$, take $M>|b|$ and split at $-M$.
+\[
+  \Pr(Z_n\le b)=\Pr(-M\le Z_n\le b)+\Pr(Z_n<-M).
+\]
+Since $Z_n$ has mean zero and variance one, Chebyshev's inequality gives
+\[
+  \Pr(Z_n<-M)\le\Pr(|Z_n|\ge M)\le\frac{1}{M^2}.
+\]
+First let $n$ tend to infinity at fixed $M$, so the bounded-interval
+probability tends to its Gaussian integral. Then let $M$ tend to
+infinity. The bound on the omitted probability tends to zero, and
+the integral extends to $-\infty$, proving \eqref{eq:de-moivre-laplace}.
+
+To return to physical units, fix an observation time $t>0$ and take
+the diffusive limit with
+\[
+  n\tau=t,\qquad h,\tau\to0,\qquad \frac{h^2}{2\tau}\to D>0.
+\]
+The position scale then satisfies
+\[
+  h\sqrt n=\sqrt{t\,\frac{h^2}{\tau}}\longrightarrow\sqrt{2Dt}.
+\]
+Since $X_n=h\sqrt n\,Z_n$, the limiting position density is the
+standard normal density rescaled by $\sqrt{2Dt}$.
+\begin{equation}
+  \label{eq:random-walk-gaussian-density}
+  u(x,t)=\frac{1}{\sqrt{2Dt}}\,
+          \varphi\!\left(\frac{x}{\sqrt{2Dt}}\right)
+        =\frac{1}{\sqrt{4\pi Dt}}\exp\!\left(-\frac{x^2}{4Dt}\right).
+\end{equation}
+In physical units, each reachable site has spacing $2h$. Thus, on
+bounded position intervals in this limit, its probability is
+asymptotic to $2h\,u(x,t)$. The Riemann sum converts these point
+probabilities into the integral of $u$ over the interval.
 
 \section{Derivation of the Diffusion Equation}
 
