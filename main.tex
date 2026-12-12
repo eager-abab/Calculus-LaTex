@@ -7,6 +7,7 @@
 \documentclass[UTF8,a4paper,11pt,scheme=plain]{ctexart}
 \usepackage[margin=27mm]{geometry}
 \usepackage{amsmath}
+\usepackage{amssymb}
 \usepackage{xcolor}
 \usepackage{tikz}
 \usepackage{pgfplots}
@@ -459,13 +460,59 @@ probabilities into the integral of $u$ over the interval.
 \section{Derivation of the Diffusion Equation}
 
 \subsection{The One-Step Probability Recurrence}
-
+For a particle with a probability distribution $p(x,t)$, we assume that it changes
+in a single time step $\tau$ according to the recurrence,and the $x$ value is separated by $h$.
+Using Markov's property, we can express this in terms of its probabilities at time $t+\tau$:
+\begin{equation}
+  p(x,t+\tau)=p(x+h,t)\,\Pr(X(\tau+t)=x+h|X(t)=0)
+                   +p(x-h,t)\,\Pr(X(\tau+t)=x-h|X(t)=0).
+\end{equation}
+The space independent transition rule tells us that $\Pr(X(\tau+t)=x+h|X(t)=0)=\Pr(X(\tau+t)=x-h|X(t)=0)=1/2$.
+So it follows that:
+\begin{equation}
+  p(x,t+\tau)=\frac{1}{2}p(x+h,t)+\frac{1}{2}p(x-h,t).
+\end{equation}
 \subsection{Taylor Expansion in Space and Time}
-
+The probability distribution $p(x,t)$ is a function of both space and time. 
+We can expand it in a Taylor series around the point $(x,t)$ to approximate its values
+ at nearby points. For small $h$ and $\tau$, we have:
+\begin{equation}
+  p(x+h,t)=p(x,t)+h\frac{\partial p}{\partial x}(x,t)+\frac{h^2}{2}\frac{\partial^2 p}{\partial x^2}(x,t)+O(h^3),
+  p(x-h,t)=p(x,t)-h\frac{\partial p}{\partial x}(x,t)+\frac{h^2}{2}\frac{\partial^2 p}{\partial x^2}(x,t)+O(h^3),
+\end{equation}
+and
+\begin{equation}
+  p(x,t+\tau)=p(x,t)+\tau\frac{\partial p}{\partial t}(x,t)+O(\tau^2).
+\end{equation}
+if the probability distribution satisfies that $p(x,t)$ is sufficiently smooth, then the Taylor expansion is valid.
 \subsection{Symmetry and Cancellation of First Derivatives}
-
+For each term of the Taylor expansion, we can see that \[
+\frac{h^{2n+1}}{(2n+1)!}\frac{\partial^{(2n+1)} p}{\partial x^{(2n+1)}}(x,t)+\frac{(-h)^{2n+1}}{(2n+1)!}\frac{\partial^{(2n+1)} p}{\partial x^{(2n+1)}}(x,t)=0
+\]
+while
+\[
+\frac{h^{2n}}{(2n)!}\frac{\partial^{(2n)} p}{\partial x^{(2n)}}(x,t)+\frac{(-h)^{2n}}{(2n)!}\frac{\partial^{(2n)} p}{\partial x^{(2n)}}(x,t)=\frac{2h^{2n}}{(2n)!}\frac{\partial^{(2n)} p}{\partial x^{(2n)}}(x,t)
+\]
+true for all $n \in \mathbb{N}$, so we can see that the odd order derivatives cancel out and 
+the even order derivatives double up.Plugin these expansions into the recurrence relation, we get:
+\begin{equation}
+  p(x+h,t)+p(x-h,t)=2p(x,t)+\sum_{n=1}^{k}\frac{2h^2n}{(2n)!}\frac{\partial^{(2n)} p}{\partial x^{(2n)}}(x,t)+O(h^{2k+2}).
+\end{equation}
+We just need to consider the first two terms of the expansion, so we can write:
+\begin{equation}
+  p(x+h,t)+p(x-h,t)=2p(x,t)+h^2\frac{\partial^2 p}{\partial x^2}(x,t)+O(h^4).
+\end{equation}
 \subsection{Diffusive Scaling and the Formal Continuum Limit}
-
+Plugin these expansions into the recurrence relation, we get:
+\begin{equation}
+  \tau\frac{\partial p}{\partial t}(x,t)+O(\tau^2)=\frac{h^2}{2}\frac{\partial^2 p}{\partial x^2}(x,t)+O(h^3).
+\end{equation}
+Ignoring the higher order terms, we can write:
+\begin{equation}
+  \frac{\partial p}{\partial t}=\frac{h^2}{2\tau}\frac{\partial^2 p}{\partial x^2}.
+\end{equation}
+for $h,\tau$ small enough. This is the diffusion equation, which describes 
+how the probability distribution evolves over time.
 % Track the Taylor remainders and state the assumptions of the formal limit.
 Under the scaling $h,\tau\to 0$ with $h^2/(2\tau)\to D>0$, the limiting
 density $u$ satisfies
