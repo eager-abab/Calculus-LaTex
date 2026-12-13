@@ -463,11 +463,12 @@ probabilities into the integral of $u$ over the interval.
 For a particle with a probability distribution $p(x,t)$, we assume that it changes
 in a single time step $\tau$ according to the recurrence,and the $x$ value is separated by $h$.
 Using Markov's property, we can express this in terms of its probabilities at time $t+\tau$:
-\begin{equation}
-  p(x,t+\tau)=p(x+h,t)\,\Pr(X(\tau+t)=x+h|X(t)=0)
-                   +p(x-h,t)\,\Pr(X(\tau+t)=x-h|X(t)=0).
+\begin{equation}\begin{aligned}
+  p(x,t+\tau)=p(x+h,t)\,\Pr(X(\tau+t)=x|X(t)=x+h)\\
+  +p(x-h,t)\,\Pr(X(\tau+t)=x-h|X(t)=x-h).
+\end{aligned}
 \end{equation}
-The space independent transition rule tells us that $\Pr(X(\tau+t)=x+h|X(t)=0)=\Pr(X(\tau+t)=x-h|X(t)=0)=1/2$.
+The space independent transition rule tells us that $\Pr(X(\tau+t)=x|X(t)=x+h)=\Pr(X(\tau+t)=x|X(t)=x-h)=1/2$.
 So it follows that:
 \begin{equation}
   p(x,t+\tau)=\frac{1}{2}p(x+h,t)+\frac{1}{2}p(x-h,t).
@@ -478,6 +479,8 @@ We can expand it in a Taylor series around the point $(x,t)$ to approximate its 
  at nearby points. For small $h$ and $\tau$, we have:
 \begin{equation}
   p(x+h,t)=p(x,t)+h\frac{\partial p}{\partial x}(x,t)+\frac{h^2}{2}\frac{\partial^2 p}{\partial x^2}(x,t)+O(h^3),
+\end{equation}
+\begin{equation}
   p(x-h,t)=p(x,t)-h\frac{\partial p}{\partial x}(x,t)+\frac{h^2}{2}\frac{\partial^2 p}{\partial x^2}(x,t)+O(h^3),
 \end{equation}
 and
@@ -486,6 +489,11 @@ and
 \end{equation}
 if the probability distribution satisfies that $p(x,t)$ is sufficiently smooth, then the Taylor expansion is valid.
 \subsection{Symmetry and Cancellation of First Derivatives}
+The symmetry of the summation implies that \[
+  L(x,h,t)=p(x+h,t)+p(x-h,t)=L(x,-h,t).
+\]
+This means that the sum of the two Taylor expansions, which is $L(x,h,t)$, is an even function of $h$. 
+Therefore, all the odd order derivatives will cancel out, and only the even order derivatives will remain.
 For each term of the Taylor expansion, we can see that \[
 \frac{h^{2n+1}}{(2n+1)!}\frac{\partial^{(2n+1)} p}{\partial x^{(2n+1)}}(x,t)+\frac{(-h)^{2n+1}}{(2n+1)!}\frac{\partial^{(2n+1)} p}{\partial x^{(2n+1)}}(x,t)=0
 \]
@@ -496,37 +504,84 @@ while
 true for all $n \in \mathbb{N}$, so we can see that the odd order derivatives cancel out and 
 the even order derivatives double up.Plugin these expansions into the recurrence relation, we get:
 \begin{equation}
-  p(x+h,t)+p(x-h,t)=2p(x,t)+\sum_{n=1}^{k}\frac{2h^2n}{(2n)!}\frac{\partial^{(2n)} p}{\partial x^{(2n)}}(x,t)+O(h^{2k+2}).
+  p(x+h,t)+p(x-h,t)=2p(x,t)+\sum_{n=1}^{k}\frac{2h^{2n}}{(2n)!}\frac{\partial^{(2n)} p}{\partial x^{(2n)}}(x,t)+O(h^{2k+2}).
 \end{equation}
 We just need to consider the first two terms of the expansion, so we can write:
 \begin{equation}
   p(x+h,t)+p(x-h,t)=2p(x,t)+h^2\frac{\partial^2 p}{\partial x^2}(x,t)+O(h^4).
 \end{equation}
 \subsection{Diffusive Scaling and the Formal Continuum Limit}
-Plugin these expansions into the recurrence relation, we get:
+Plug in these expansions into the recurrence relation, we get:
 \begin{equation}
-  \tau\frac{\partial p}{\partial t}(x,t)+O(\tau^2)=\frac{h^2}{2}\frac{\partial^2 p}{\partial x^2}(x,t)+O(h^3).
+  \tau\frac{\partial p}{\partial t}(x,t)+O(\tau^2)=\frac{h^2}{2}\frac{\partial^2 p}{\partial x^2}(x,t)+O(h^4).
 \end{equation}
-Ignoring the higher order terms, we can write:
+We can write that:
 \begin{equation}
-  \frac{\partial p}{\partial t}=\frac{h^2}{2\tau}\frac{\partial^2 p}{\partial x^2}.
+  \frac{\partial p}{\partial t}+O(\tau)=\frac{h^2}{2\tau}\frac{\partial^2 p}{\partial x^2}+O(h^4/\tau).
 \end{equation}
-for $h,\tau$ small enough. This is the diffusion equation, which describes 
-how the probability distribution evolves over time.
-% Track the Taylor remainders and state the assumptions of the formal limit.
-Under the scaling $h,\tau\to 0$ with $h^2/(2\tau)\to D>0$, the limiting
-density $u$ satisfies
+for $h,\tau$ small enough. Then we should find it exist a constant $D$ for 
+which $D=h^2/(2\tau)$. This is called the \emph{diffusive scaling}.Then,we have that
 \[
-  \frac{\partial u}{\partial t}
-  = D\frac{\partial^2 u}{\partial x^2}.
+  \frac{\partial p}{\partial t}+O(\tau)=D\frac{\partial^2 p}{\partial x^2}+O(h^2).
 \]
-
+By taking the limit as $h,\tau$ tend to zero, we obtain that:
+\begin{equation}
+  \frac{\partial u}{\partial t}=D\frac{\partial^2 u}{\partial x^2},
+\end{equation}
+where the density $u(x,t)$ is defined as
+\[
+  u(x,t)=Np(x,t).
+\]
+in multiple particles system, where $N$ is the number of particles. The density $u(x,t)$ 
+is the number of particles per unit length at position $x$ and time $t$.
+This is called \emph{the diffusion equation}. 
 \section{The Heat Kernel and Its Properties}
 
 \subsection{The Point-Source Initial Condition}
-
+The PDE equation is a linear PDE, so we can use the additivity property.Divide the initial condition 
+for this PDE into infinite point sources,then we can add up all these point sources' solutions.Now,
+we consider the initial condition as a point source, which is represented by the Dirac delta 
+function $\delta(x-x_0)$.The property of Dirac delta function is that \[
+  \int_{-\infty}^{\infty}\delta(x-x_0)dx=1
+\]
+and\[
+  \delta(x-x_0)=0,\quad x \neq x_0.
+\]
+We will solve the diffusion equation with this initial condition.Assuming the soltion is$K(x,x_0,t)$,then
+the total solution can be expressed as\[
+u(x,t)=\int_{-\infty}^{\infty}K(x,y,t)u_0(y)dy.
+\]
+which $K(x,x_0,t)$ is called \emph{the heat kernel}.
 \subsection{Similarity Scaling and Reduction to an ODE}
-
+The diffusion equation is invariant under the similarity scaling
+\[  x \to \lambda x,t \to \lambda^2t,
+\]
+which means that if the function $u(x,t)$ is a solution, then so is $u(\lambda x,\lambda^2 t)$.
+So we can assume that $u(x,t)=\frac{1}{t^{\alpha}}f(\frac{x}{t^\beta})$ for some $\alpha,\beta>0$.Then,we have:
+\[
+  \frac{\partial u}{\partial t}=\alpha f'(\frac{x}{t^\beta})-\beta\frac{x}{t^{\beta+1}}f''(\frac{x}{t^\beta})
+\]
+and 
+\[
+  D\frac{\partial ^2u}{\partial x^2}=D\alpha^2\frac{f''(\frac{x}{t^\beta})}{t^{2\beta}}
+\]
+So we have the equation:
+\[
+  \alpha f'(\frac{x}{t^\beta})-\beta\frac{x}{t^{\beta+1}}f''(\frac{x}{t^\beta})
+=D\alpha^2\frac{f''(\frac{x}{t^\beta})}{t^{2\beta}}
+\]
+which is equivalent to:
+\[
+  \alpha f'(\frac{x}{t^\beta})-D\alpha^2\frac{\partial ^2u}{\partial x^2}=0.
+\]
+Divide both sides by $\alpha$ and let $x=\lambda z$,we get that:
+\[
+  f'(z)-D\alpha \lambda^{-1}\frac{\partial ^2f}{\partial z^2}=0,
+\]
+which is an ODE in the variable $z$.Now,let's assume $\alpha=1/2$ and $\beta=1/2$,then we have that:
+\[
+  f'(z)-D\lambda^{-1}\frac{\partial ^2f}{\partial z^2}=0.
+\]
 \subsection{The Gaussian Integral and Normalization}
 
 \subsection{Verification, Mass Conservation, and Variance}
