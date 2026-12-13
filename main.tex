@@ -553,35 +553,26 @@ u(x,t)=\int_{-\infty}^{\infty}K(x,y,t)u_0(y)dy.
 \]
 which $K(x,x_0,t)$ is called \emph{the heat kernel}.
 \subsection{Similarity Scaling and Reduction to an ODE}
-The diffusion equation is invariant under the similarity scaling
-\[  x \to \lambda x,t \to \lambda^2t,
+Let $x_0=0,K(x,t)=K(x,0,t)$.We have the $K(x-x_0,t)=K(x,x_0,t)$ due to the translation symmetry of heat kernel. 
+The heat kernel for $u_0(x,0)=\delta(x)$ is invariant under the similarity scaling
+\[  x \to \lambda x,t \to \lambda^2t,u_0(x) \to \lambda^{-1}u_0(\lambda x)
 \]
-which means that if the function $u(x,t)$ is a solution, then so is $u(\lambda x,\lambda^2 t)$.
-So we can assume that $u(x,t)=\frac{1}{t^{\alpha}}f(\frac{x}{t^\beta})$ for some $\alpha,\beta>0$.Then,we have:
-\[
-  \frac{\partial u}{\partial t}=\alpha f'(\frac{x}{t^\beta})-\beta\frac{x}{t^{\beta+1}}f''(\frac{x}{t^\beta})
+If $v(x,t)=K(\lambda x,\lambda^2 t)$,then $v(x,t)$ satisfies the diffusion equation. We can find that its initial 
+condition is the function $\delta(\lambda x)=\lambda^{-1}\delta(x)$.So $\lambda v(x,t)$ is the solution of the diffusion
+equation with initial condition $\delta(x)$.This means that if the function $K(x,t)$ is a heat kernel, 
+then so is $\lambda K(\lambda x,\lambda^2 t)$.The heat kernel is unique,so we can write that\[
+  K(x,t)=\lambda K(\lambda x,\lambda^2 t).
 \]
-and 
-\[
-  D\frac{\partial ^2u}{\partial x^2}=D\alpha^2\frac{f''(\frac{x}{t^\beta})}{t^{2\beta}}
+We can set $\lambda \to 1/\sqrt{t}$, then we have\[
+  K(x,t)=\frac{1}{\sqrt{t}}K(x/\sqrt{t},1).
+\]Let $f(x)=K(x,1)$,then we have\[
+  K(x,t)=\frac{1}{\sqrt{t}}f(x/\sqrt{t}).
+\]plug this into the diffusion equation, we have\[
+  \frac{\partial K}{\partial t}=-\frac{1}{2t^{3/2}}f(x/\sqrt{t})-\frac{x}{2t^2}f'(x/\sqrt{t})=D\frac{1}{t^{3/2}}f''(x/\sqrt{t}),
 \]
-So we have the equation:
-\[
-  \alpha f'(\frac{x}{t^\beta})-\beta\frac{x}{t^{\beta+1}}f''(\frac{x}{t^\beta})
-=D\alpha^2\frac{f''(\frac{x}{t^\beta})}{t^{2\beta}}
-\]
-which is equivalent to:
-\[
-  \alpha f'(\frac{x}{t^\beta})-D\alpha^2\frac{\partial ^2u}{\partial x^2}=0.
-\]
-Divide both sides by $\alpha$ and let $x=\lambda z$,we get that:
-\[
-  f'(z)-D\alpha \lambda^{-1}\frac{\partial ^2f}{\partial z^2}=0,
-\]
-which is an ODE in the variable $z$.Now,let's assume $\alpha=1/2$ and $\beta=1/2$,then we have that:
-\[
-  f'(z)-D\lambda^{-1}\frac{\partial ^2f}{\partial z^2}=0.
-\]
+Simple algebra yields that\[
+ 2Df''(z)+zf'(z)+f(z)=0
+\]where $z=x/\sqrt{t}$.This is a second order ODE.
 \subsection{The Gaussian Integral and Normalization}
 
 \subsection{Verification, Mass Conservation, and Variance}
