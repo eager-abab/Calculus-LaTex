@@ -495,23 +495,23 @@ The symmetry of the summation implies that \[
 This means that the sum of the two Taylor expansions, which is $L(x,h,t)$, is an even function of $h$. 
 Therefore, all the odd order derivatives will cancel out, and only the even order derivatives will remain.
 For each term of the Taylor expansion, we can see that \[
-\frac{h^{2n+1}}{(2n+1)!}\frac{\partial^{(2n+1)} u}{\partial x^{(2n+1)}}(x,t)+\frac{(-h)^{2n+1}}{(2n+1)!}\frac{\partial^{(2n+1)} u}{\partial x^{(2n+1)}}(x,t)=0
+\frac{h^{2n+1}}{(2n+1)!}\frac{\partial^{2n+1} u}{\partial x^{2n+1}}(x,t)+\frac{(-h)^{2n+1}}{(2n+1)!}\frac{\partial^{2n+1} u}{\partial x^{2n+1}}(x,t)=0
 \]
 while
 \[
-\frac{h^{2n}}{(2n)!}\frac{\partial^{(2n)} u}{\partial x^{(2n)}}(x,t)+\frac{(-h)^{2n}}{(2n)!}\frac{\partial^{(2n)} u}{\partial x^{(2n)}}(x,t)=\frac{2h^{2n}}{(2n)!}\frac{\partial^{(2n)} u}{\partial x^{(2n)}}(x,t)
+\frac{h^{2n}}{(2n)!}\frac{\partial^{2n} u}{\partial x^{2n}}(x,t)+\frac{(-h)^{2n}}{(2n)!}\frac{\partial^{2n} u}{\partial x^{2n}}(x,t)=\frac{2h^{2n}}{(2n)!}\frac{\partial^{2n} u}{\partial x^{2n}}(x,t)
 \]
 true for all $n \in \mathbb{N}$, so we can see that the odd order derivatives cancel out and 
 the even order derivatives double up.Plug these expansions into the recurrence relation, we get:
 \begin{equation}
-  u(x+h,t)+u(x-h,t)=2u(x,t)+\sum_{n=1}^{k}\frac{2h^{2n}}{(2n)!}\frac{\partial^{(2n)} u}{\partial x^{(2n)}}(x,t)+O(h^{2k+2}).
+  u(x+h,t)+u(x-h,t)=2u(x,t)+\sum_{n=1}^{k}\frac{2h^{2n}}{(2n)!}\frac{\partial^{2n} u}{\partial x^{2n}}(x,t)+O(h^{2k+2}).
 \end{equation}
 We just need to consider the first two terms of the expansion, so we can write:
 \begin{equation}
   u(x+h,t)+u(x-h,t)=2u(x,t)+h^2\frac{\partial^2 u}{\partial x^2}(x,t)+O(h^4).
 \end{equation}
 \subsection{Diffusive Scaling and the Formal Continuum Limit}
-Plug in these expansions into the recurrence relation, we get:
+Plugging these expansions into the recurrence relation, we get:
 \begin{equation}
   \tau\frac{\partial u}{\partial t}(x,t)+O(\tau^2)=\frac{h^2}{2}\frac{\partial^2 u}{\partial x^2}(x,t)+O(h^4).
 \end{equation}
