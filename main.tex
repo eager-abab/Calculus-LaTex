@@ -460,80 +460,75 @@ probabilities into the integral of $u$ over the interval.
 \section{Derivation of the Diffusion Equation}
 
 \subsection{The One-Step Probability Recurrence}
-For a particle with a probability distribution $p(x,t)$, we assume that it changes
+For a particle with a probability distribution $u(x,t)$, we assume that it changes
 in a single time step $\tau$ according to the recurrence,and the $x$ value is separated by $h$.
 Using Markov's property, we can express this in terms of its probabilities at time $t+\tau$:
 \begin{equation}\begin{aligned}
-  p(x,t+\tau)=p(x+h,t)\,\Pr(X(\tau+t)=x|X(t)=x+h)\\
-  +p(x-h,t)\,\Pr(X(\tau+t)=x-h|X(t)=x-h).
+  u(x,t+\tau)=u(x+h,t)\,\Pr(X(\tau+t)=x|X(t)=x+h)\\
+  +u(x-h,t)\,\Pr(X(\tau+t)=x|X(t)=x-h).
 \end{aligned}
 \end{equation}
 The space independent transition rule tells us that $\Pr(X(\tau+t)=x|X(t)=x+h)=\Pr(X(\tau+t)=x|X(t)=x-h)=1/2$.
 So it follows that:
 \begin{equation}
-  p(x,t+\tau)=\frac{1}{2}p(x+h,t)+\frac{1}{2}p(x-h,t).
+  u(x,t+\tau)=\frac{1}{2}u(x+h,t)+\frac{1}{2}u(x-h,t).
 \end{equation}
 \subsection{Taylor Expansion in Space and Time}
-The probability distribution $p(x,t)$ is a function of both space and time. 
+The probability distribution $u(x,t)$ is a function of both space and time. 
 We can expand it in a Taylor series around the point $(x,t)$ to approximate its values
  at nearby points. For small $h$ and $\tau$, we have:
 \begin{equation}
-  p(x+h,t)=p(x,t)+h\frac{\partial p}{\partial x}(x,t)+\frac{h^2}{2}\frac{\partial^2 p}{\partial x^2}(x,t)+O(h^3),
+  u(x+h,t)=u(x,t)+h\frac{\partial u}{\partial x}(x,t)+\frac{h^2}{2}\frac{\partial^2 u}{\partial x^2}(x,t)+O(h^3),
 \end{equation}
 \begin{equation}
-  p(x-h,t)=p(x,t)-h\frac{\partial p}{\partial x}(x,t)+\frac{h^2}{2}\frac{\partial^2 p}{\partial x^2}(x,t)+O(h^3),
+  u(x-h,t)=u(x,t)-h\frac{\partial u}{\partial x}(x,t)+\frac{h^2}{2}\frac{\partial^2 u}{\partial x^2}(x,t)+O(h^3),
 \end{equation}
 and
 \begin{equation}
-  p(x,t+\tau)=p(x,t)+\tau\frac{\partial p}{\partial t}(x,t)+O(\tau^2).
+  u(x,t+\tau)=u(x,t)+\tau\frac{\partial u}{\partial t}(x,t)+O(\tau^2).
 \end{equation}
-if the probability distribution satisfies that $p(x,t)$ is sufficiently smooth, then the Taylor expansion is valid.
+if the probability distribution satisfies that $u(x,t)$ is sufficiently smooth, then the Taylor expansion is valid.
 \subsection{Symmetry and Cancellation of First Derivatives}
 The symmetry of the summation implies that \[
-  L(x,h,t)=p(x+h,t)+p(x-h,t)=L(x,-h,t).
+  L(x,h,t)=u(x+h,t)+u(x-h,t)=L(x,-h,t).
 \]
 This means that the sum of the two Taylor expansions, which is $L(x,h,t)$, is an even function of $h$. 
 Therefore, all the odd order derivatives will cancel out, and only the even order derivatives will remain.
 For each term of the Taylor expansion, we can see that \[
-\frac{h^{2n+1}}{(2n+1)!}\frac{\partial^{(2n+1)} p}{\partial x^{(2n+1)}}(x,t)+\frac{(-h)^{2n+1}}{(2n+1)!}\frac{\partial^{(2n+1)} p}{\partial x^{(2n+1)}}(x,t)=0
+\frac{h^{2n+1}}{(2n+1)!}\frac{\partial^{(2n+1)} u}{\partial x^{(2n+1)}}(x,t)+\frac{(-h)^{2n+1}}{(2n+1)!}\frac{\partial^{(2n+1)} u}{\partial x^{(2n+1)}}(x,t)=0
 \]
 while
 \[
-\frac{h^{2n}}{(2n)!}\frac{\partial^{(2n)} p}{\partial x^{(2n)}}(x,t)+\frac{(-h)^{2n}}{(2n)!}\frac{\partial^{(2n)} p}{\partial x^{(2n)}}(x,t)=\frac{2h^{2n}}{(2n)!}\frac{\partial^{(2n)} p}{\partial x^{(2n)}}(x,t)
+\frac{h^{2n}}{(2n)!}\frac{\partial^{(2n)} u}{\partial x^{(2n)}}(x,t)+\frac{(-h)^{2n}}{(2n)!}\frac{\partial^{(2n)} u}{\partial x^{(2n)}}(x,t)=\frac{2h^{2n}}{(2n)!}\frac{\partial^{(2n)} u}{\partial x^{(2n)}}(x,t)
 \]
 true for all $n \in \mathbb{N}$, so we can see that the odd order derivatives cancel out and 
-the even order derivatives double up.Plugin these expansions into the recurrence relation, we get:
+the even order derivatives double up.Plug these expansions into the recurrence relation, we get:
 \begin{equation}
-  p(x+h,t)+p(x-h,t)=2p(x,t)+\sum_{n=1}^{k}\frac{2h^{2n}}{(2n)!}\frac{\partial^{(2n)} p}{\partial x^{(2n)}}(x,t)+O(h^{2k+2}).
+  u(x+h,t)+u(x-h,t)=2u(x,t)+\sum_{n=1}^{k}\frac{2h^{2n}}{(2n)!}\frac{\partial^{(2n)} u}{\partial x^{(2n)}}(x,t)+O(h^{2k+2}).
 \end{equation}
 We just need to consider the first two terms of the expansion, so we can write:
 \begin{equation}
-  p(x+h,t)+p(x-h,t)=2p(x,t)+h^2\frac{\partial^2 p}{\partial x^2}(x,t)+O(h^4).
+  u(x+h,t)+u(x-h,t)=2u(x,t)+h^2\frac{\partial^2 u}{\partial x^2}(x,t)+O(h^4).
 \end{equation}
 \subsection{Diffusive Scaling and the Formal Continuum Limit}
 Plug in these expansions into the recurrence relation, we get:
 \begin{equation}
-  \tau\frac{\partial p}{\partial t}(x,t)+O(\tau^2)=\frac{h^2}{2}\frac{\partial^2 p}{\partial x^2}(x,t)+O(h^4).
+  \tau\frac{\partial u}{\partial t}(x,t)+O(\tau^2)=\frac{h^2}{2}\frac{\partial^2 u}{\partial x^2}(x,t)+O(h^4).
 \end{equation}
 We can write that:
 \begin{equation}
-  \frac{\partial p}{\partial t}+O(\tau)=\frac{h^2}{2\tau}\frac{\partial^2 p}{\partial x^2}+O(h^4/\tau).
+  \frac{\partial u}{\partial t}+O(\tau)=\frac{h^2}{2\tau}\frac{\partial^2 u}{\partial x^2}+O(h^4/\tau).
 \end{equation}
 for $h,\tau$ small enough. Then we should find it exist a constant $D$ for 
-which $D=h^2/(2\tau)$. This is called the \emph{diffusive scaling}.Then,we have that
+which $D=h^2/(2\tau)$. This is called the \emph{diffusive scaling}.Since $h^4/\tau=2Dh^2$, we have that
 \[
-  \frac{\partial p}{\partial t}+O(\tau)=D\frac{\partial^2 p}{\partial x^2}+O(h^2).
+  \frac{\partial u}{\partial t}+O(\tau)=D\frac{\partial^2 u}{\partial x^2}+O(h^2).
 \]
 By taking the limit as $h,\tau$ tend to zero, we obtain that:
 \begin{equation}
   \frac{\partial u}{\partial t}=D\frac{\partial^2 u}{\partial x^2},
 \end{equation}
-where the density $u(x,t)$ is defined as
-\[
-  u(x,t)=Np(x,t).
-\]
-in multiple particles system, where $N$ is the number of particles. The density $u(x,t)$ 
-is the number of particles per unit length at position $x$ and time $t$.
+where $u(x,t)$ is the probability density (consistent with Section~3).
 This is called \emph{the diffusion equation}. 
 \section{The Heat Kernel and Its Properties}
 
@@ -554,8 +549,8 @@ u(x,t)=\int_{-\infty}^{\infty}K(x,y,t)u_0(y)dy.
 which $K(x,x_0,t)$ is called \emph{the heat kernel}.
 \subsection{Similarity Scaling and Reduction to an ODE}
 Let $x_0=0,K(x,t)=K(x,0,t)$.We have the $K(x-x_0,t)=K(x,x_0,t)$ due to the translation symmetry of heat kernel. 
-The heat kernel for $u_0(x,0)=\delta(x)$ is invariant under the similarity scaling
-\[  x \to \lambda x,t \to \lambda^2t,u_0(x) \to \lambda^{-1}u_0(\lambda x)
+The heat kernel for $u_0(x)=\delta(x)$ is invariant under the similarity scaling
+\[  x \to \lambda x,t \to \lambda^2t,u_0(x) \to \lambda u_0(\lambda x)
 \]
 If $v(x,t)=K(\lambda x,\lambda^2 t)$,then $v(x,t)$ satisfies the diffusion equation. We can find that its initial 
 condition is the function $\delta(\lambda x)=\lambda^{-1}\delta(x)$.So $\lambda v(x,t)$ is the solution of the diffusion
