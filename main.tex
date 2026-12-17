@@ -80,8 +80,7 @@ the release point gradually fades as the colored region spreads outward.
 The transition from colored to clear water also becomes more gradual.
 How can we describe this change quantitatively? We want to explore what
 concentration profile develops as the dye spreads and how the width of
-that profile grows over time. Figure~\ref{fig:ink-diffusion} shows
-red dye spreading in water inside a glass beaker.
+that profile grows over time (Figure~\ref{fig:ink-diffusion}).
 
 \begin{figure}[!htbp]
   \centering
@@ -144,10 +143,9 @@ The distribution stays centered at the release point as its variance
 grows linearly with the number of steps.
 
 \subsection{Diffusion Coefficient and Spreading Rate}
-Since $t=n\tau$, the variance grows at rate $h^2/\tau$. We define the
-diffusion coefficient $D=h^2/(2\tau)$, which has units of length squared
-per unit time. Because $X_n$ has zero mean, its root-mean-square (RMS)
-displacement equals its standard deviation:
+With $t=n\tau$, define the diffusion coefficient $D=h^2/(2\tau)$,
+which has units of length squared per unit time. Since $X_n$ has zero
+mean, its root-mean-square (RMS) displacement equals its standard deviation.
 \[
   \sigma_n^2=2Dt,
   \qquad
@@ -158,11 +156,9 @@ Thus the width of the position distribution grows in proportion to
 $\sqrt{t}$.
 
 \section{Exact Distribution and the Gaussian Limit}
-The variance describes how widely the positions spread around the release
-point. To determine the shape of the distribution, we count the paths
-that end at each reachable site. We then approximate those probabilities
-for large $n$ and use the spacing between sites to pass from the discrete
-distribution to a continuous density.
+To determine the shape of the position distribution, we count the paths
+that end at each reachable site and approximate their probabilities for
+large $n$.
 
 \subsection{The Binomial Law and Reachable Endpoints}
 Let $K_n$ count the right steps among the first $n$ steps. Each step is an
@@ -175,9 +171,8 @@ resulting path has probability $2^{-n}$, so
   \qquad k=0,1,\ldots,n.
 \]
 
-Since $K_n$ is a sum of $n$ independent Bernoulli variables with success
-probability $1/2$, its mean $\mu_{K_n}$, variance $\sigma_{K_n}^2$, and
-standard deviation $\sigma_{K_n}$ satisfy
+The binomial law gives the mean $\mu_{K_n}$, variance $\sigma_{K_n}^2$,
+and standard deviation $\sigma_{K_n}$.
 \[
   \mu_{K_n}=\frac{n}{2},
   \qquad
@@ -217,42 +212,15 @@ We approximate the binomial probability in
   \qquad (m\to\infty),
 \]
 
-Applying it to the three factorials gives
-\[
-  \begin{aligned}
-    \Pr(K_n=k)
-    &= \frac{n!}{2^n k!(n-k)!}
-    &\sim \sqrt{\frac{n}{2\pi k(n-k)}}\,
-          \frac{n^n}{2^n k^k(n-k)^{n-k}}.
-  \end{aligned}
-\]
-
-Let $p$ be the fraction of the $n$ steps that go right along a path.
-\[
-  p=\frac{k}{n} ,\qquad 0<p<1.
-\]
-
-Taking logarithms of the exponential factor gives
-\[
-  \begin{aligned}
-    \log\frac{n^n}{2^n k^k(n-k)^{n-k}}
-    &= \log\frac{1}{2^n p^{np}(1-p)^{n(1-p)}}\\
-    &= -n\bigl[\log 2+p\log p+(1-p)\log(1-p)\bigr]
-  \end{aligned}
-\]
-
-Define the function $F$ of the proportion $p$ of right steps by
-\[
-  F(p)=\log 2+p\log p+(1-p)\log(1-p),
-\]
-
-which gives the decay rate of the exponetial factor.
-
-Then we can write the binomial probability in the form
+Applying it to the three factorials and substituting $p=k/n$ gives
 \[
   \Pr(K_n=k)
-  \sim \sqrt{\frac{n}{2\pi k(n-k)}}\,e^{-nF(p)}
-  = \frac{e^{-nF(p)}}{\sqrt{2\pi n p(1-p)}}.
+  =\frac{n!}{2^n k!(n-k)!}
+  \sim \frac{e^{-nF(p)}}{\sqrt{2\pi n p(1-p)}},
+\]
+where
+\[
+  F(p)=\log 2+p\log p+(1-p)\log(1-p).
 \]
 
 The Stirling approximation is uniform for $p$ in any fixed closed
@@ -270,14 +238,10 @@ The second derivative gives the quadratic coefficient.
   \qquad F''(1/2)=4.
 \]
 
-The expansion through degree three is therefore
+Since $F(1/2)=0$, the expansion is
 \[
-  \begin{aligned}
-    F(p)&=\frac{4}{2!}\left(p-\tfrac12\right)^2
-          +O\!\left(\left(p-\tfrac12\right)^4\right)\\
-        &=2\left(p-\tfrac12\right)^2
-          +O\!\left(\left(p-\tfrac12\right)^4\right).
-  \end{aligned}
+  F(p)=2\left(p-\tfrac12\right)^2
+       +O\!\left(\left(p-\tfrac12\right)^4\right).
 \]
 
 Figure~\ref{fig:central-taylor} shows where the quadratic term closely
@@ -313,16 +277,10 @@ In the proportion $p$, this range shrinks toward $1/2$. More precisely,
   ns^4\le\frac{C^4}{n}.
 \]
 
-The quadratic contribution can therefore remain of order one, while
-the remainder tends to zero throughout the range. The constant $C$
-sets how many standard deviations we cover. For each fixed $C$, the
-same bounds apply to every $k$ in that range. The exponent in terms of
-the right-step count is
+The quadratic term can remain of order one, while the remainder tends
+to zero uniformly in this range. Thus
 \[
-  \begin{aligned}
-    -nF(p)&=-2ns^2+O(n^{-1}) \\
-          &=-\frac{2(k-n/2)^2}{n}+O(n^{-1}).
-  \end{aligned}
+  -nF(p)=-\frac{2(k-n/2)^2}{n}+O(n^{-1}).
 \]
 
 The error in the exponent produces a multiplicative factor tending
@@ -341,16 +299,10 @@ estimates gives, uniformly over the integers $k$ in the central range,
        \exp\left(-\frac{2(k-n/2)^2}{n}\right).
 \end{equation}
 
-The quadratic term in $F$ gives the Gaussian shape, and the
-square-root factors in Stirling's formula determine the prefactor.
-
 \subsection{Standardization and the de Moivre--Laplace Theorem}
-The exponent in \eqref{eq:central-binomial-approximation} depends on
-how far $k$ lies from its center. To measure this distance in standard
-deviations, we standardize the right-step count. By the relation between
-$K_n$ and $X_n$, this also standardizes the endpoint.
+The relation $X_n=h(2K_n-n)$ lets us standardize either variable.
 \[
-  Z_n=\frac{K_n-n/2}{\sqrt n/2}
+  Z_n=\frac{K_n-\mu_{K_n}}{\sigma_{K_n}}
      =\frac{X_n}{h\sqrt n}.
 \]
 Write $z_k$ for the value of $Z_n$ when $K_n=k$. Consecutive values of
@@ -416,11 +368,9 @@ Riemann sum (Figure~\ref{fig:gaussian-riemann-sum}).
     the probability at that lattice point.}
   \label{fig:gaussian-riemann-sum}
 \end{figure}
-The sum of the errors tends to zero because the relative error in
-\eqref{eq:standardized-lattice-probability} tends uniformly to zero
-on $[a,b]$ and the Riemann sums stay bounded. This is where the spacing
-of the reachable sites matters. It is the width of each rectangle
-whose area approximates one point probability.
+The total error tends to zero because the approximation in
+\eqref{eq:standardized-lattice-probability} has uniformly vanishing
+relative error on $[a,b]$ and the Riemann sums stay bounded.
 
 To pass from a bounded interval to the cumulative probability at
 $b$, take $M>|b|$ and split at $-M$.
