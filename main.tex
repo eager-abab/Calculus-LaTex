@@ -8,6 +8,7 @@
 \usepackage[margin=27mm]{geometry}
 \usepackage{amsmath}
 \usepackage{amssymb}
+\usepackage{booktabs}
 \usepackage{xcolor}
 \usepackage{tikz}
 \usepackage{pgfplots}
@@ -20,10 +21,10 @@
   A Random-Walk Model of Ink Spreading}
 \newcommand{\studentname}{Xiaoyi Zhou \& Taoyu Chen}
 \newcommand{\instructor}{Dr.\ Zou}
-\newcommand{\submissiondate}{2026.11.26}
+\newcommand{\submissiondate}{2026.12.19}
 
 \definecolor{coverblue}{HTML}{193652}
-\hypersetup{pdftitle={\reporttitle}}
+\hypersetup{pdftitle={\reporttitle},pdfauthor={Xiaoyi Zhou and Taoyu Chen}}
 \setcounter{tocdepth}{2}
 \ctexset{section={beforeskip=2.1ex plus 0.3ex, afterskip=0.85ex}}
 \ctexset{
@@ -31,6 +32,8 @@
   subsection/afterindent = true
 }
 \raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
 
 \begin{document}
 
@@ -50,7 +53,7 @@
       \large\bfseries
       \renewcommand{\arraystretch}{1.65}
       \begin{tabular}{@{}l@{\hspace{12mm}}l@{}}
-        Student name & \studentname \\
+        Student names & \studentname \\
         Instructor & \instructor \\
         Submission date & \submissiondate
       \end{tabular}%
@@ -63,67 +66,68 @@
 \phantomsection
 \addcontentsline{toc}{section}{\abstractname}
 \begin{abstract}
-A dye molecule has no preferred direction in still water. Why, then,
-does a drop of ink spread at a predictable rate? We model the displacement
-along one axis by independent steps of length $h$ separated by time $\tau$.
-Counting paths gives a binomial law. Under the scaling $h^2=2D\tau$,
-Stirling's formula and a Taylor expansion turn this law into a Gaussian
-density with variance $2Dt$. A separate expansion of the one-step
-recurrence gives the diffusion equation. In $d$ dimensions the mean-square
-distance grows as $2dDt$, while the peak concentration of a point release
-decays as $t^{-d/2}$. In a simulation of $100{,}000$ one-dimensional walks,
-the measured mean-square displacement differed from the prediction by
-less than $1\%$ at each of four observation times.
+In a homogeneous fluid at rest, a dye molecule has no preferred direction,
+yet a drop of ink spreads at a predictable rate. We model motion along
+one axis by independent, symmetric steps of length $h$ taken at time
+intervals $\tau$. We let $h$ and $\tau$ tend to zero while keeping the
+diffusion coefficient $D=h^2/(2\tau)$ fixed. By counting paths and applying
+Stirling's formula, we obtain a Gaussian limit with variance $2Dt$.
+Expanding the one-step probability recurrence gives the diffusion
+equation, whose point-source solution is the same Gaussian.
+In $d$ dimensions the mean-square displacement is $2dDt$, while the
+peak concentration decays as $t^{-d/2}$. In three dimensions, a fourfold
+increase in time therefore doubles the width along each axis and reduces
+the peak concentration to one eighth of its earlier value.
+In a simulation of $100{,}000$ one-dimensional walks, we measured
+the mean-square displacement every 16 steps through step 256.
+The largest relative error was $1.25\%$.
 \end{abstract}
-\clearpage
 
 \pdfbookmark[0]{Contents}{toc}
-\tableofcontents
+{\small\tableofcontents}
 \clearpage
 \pagenumbering{arabic}
 
 \section{Introduction}
 
 \subsection{A Drop of Red Ink in Water}
-When observing a drop of red ink in water, we notice that the color near
-the release point gradually fades as the colored region spreads outward.
-The transition from colored to clear water also becomes more gradual.
-How can we describe this change quantitatively? We want to explore what
-concentration profile develops as the dye spreads and how the width of
-that profile grows over time (Figure~\ref{fig:ink-diffusion}).
+As a drop of red ink spreads through water, the color near the release
+point fades and the edge of the cloud becomes harder to locate.
+How long does it take the cloud to double in width? A visible edge
+depends on the lighting and the observer. We instead measure width
+by the standard deviation of the dye molecules' positions along one axis.
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=0.37\linewidth,trim=60bp 90bp 60bp 320bp,clip]{figures/red-ink-diffusion.jpg}
-  \caption{Red dye spreading in a glass beaker of water.
-    Cropped frame from \href{https://commons.wikimedia.org/wiki/File:Rea\%C3\%A7\%C3\%A3o_Qu\%C3\%ADmica.webm}{Karl Az's video on Wikimedia Commons}
+  \caption{Red dye spreading in water. Cropped frame from
+    \href{https://commons.wikimedia.org/wiki/File:Rea\%C3\%A7\%C3\%A3o_Qu\%C3\%ADmica.webm}{Karl Az, \emph{Rea\c{c}\~ao Qu\'imica} (2017), Wikimedia Commons}
     (\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}).}
   \label{fig:ink-diffusion}
 \end{figure}
 
 \subsection{Research Question and Mathematical Approach}
-How can motion with no preferred direction produce a predictable
-concentration profile? We consider a dilute dye in a homogeneous fluid,
-away from the walls and without bulk flow. Figure~\ref{fig:ink-diffusion}
-motivates the question. A photograph alone cannot tell us how much of
-the spreading comes from molecular diffusion.
+The streaks in Figure~\ref{fig:ink-diffusion} could reflect both
+fluid motion and molecular diffusion. To isolate the contribution of
+diffusion, we consider a dilute dye released at a point in a homogeneous
+fluid at rest. We take the diffusivity to be constant and initially
+neglect the walls. Under these assumptions, how does the random motion
+of individual molecules determine the concentration profile?
 
-We first count the paths that lead to each position. We then ask how
-one additional step changes the distribution. The first calculation
-gives the shape of the cloud, while the second gives a differential
-equation for its evolution. This connection between random displacements
-and diffusion also appears in Einstein's treatment of Brownian
-motion~\cite{einstein}. We use the simpler fixed-length walk
-of introductory random-walk theory~\cite{walk} and test its predictions
-with simulated trajectories.
+Einstein related Brownian displacements to the diffusion equation by
+considering how a distribution changes over a short time~\cite{einstein}.
+We use a symmetric random walk~\cite{walk} to examine the same connection
+from two directions. Counting paths gives the distribution at a chosen
+time. Following the walkers for one more step gives an equation for how
+that distribution changes. We compare the two results and test their
+predictions with simulated walks.
 
-\section{The Symmetric Random Walk}
+\section{The Symmetric Random Walk}\label{sec:walk}
 
 \subsection{Independent Steps and Position}
-We model the motion of a dye molecule along one axis, with the release point
-at $X_0=0$. Every $\tau>0$ units of time, the molecule takes an independent
-step of length $h>0$ to the left or right. If $Y_i$ is the signed displacement
-of step $i$, then
+Let $X_0=0$ be the release point. At intervals of length $\tau>0$, a
+walker moves a distance $h>0$ to the left or right. The signed
+displacements $Y_i$ are independent and satisfy
 \[
   \Pr(Y_i=h)=\Pr(Y_i=-h)=\tfrac12.
 \]
@@ -143,8 +147,8 @@ Linearity of expectation and independence of the steps give
   \sigma_n^2=\sum_{i=1}^{n}\operatorname{Var}(Y_i)=nh^2.
 \]
 
-The distribution stays centered at the release point as its variance
-grows linearly with the number of steps.
+The mean stays at the release point, while each step adds $h^2$ to the
+variance of the distribution.
 
 \subsection{Diffusion Coefficient and Scaling}
 With $t=n\tau$, define the diffusion coefficient $D=h^2/(2\tau)$,
@@ -156,28 +160,29 @@ mean, its root-mean-square (RMS) displacement equals its standard deviation.
   \sigma_n=\sqrt{\operatorname{E}[X_n^2]}=\sqrt{2Dt}.
 \]
 
-At fixed $t$, the ratio $h^2/\tau$ determines whether the variance
-vanishes, stays finite, or diverges as the steps shrink. To retain a
-finite, nonzero width, we keep $D>0$ fixed and set $h^2=2D\tau$.
-The width then doubles whenever the observation time quadruples.
+The width at time $4t$ is twice the width at time $t$. This calculation
+also tells us how to pass to a continuous model. At a fixed time
+$t>0$, the variance is $t h^2/\tau$.
+If $h^2/\tau$ tends to zero, the cloud collapses to a point. If the
+ratio diverges, so does the variance. We retain a finite, nonzero
+width by fixing $D>0$ and taking $h^2=2D\tau$ as $\tau\to0$.
 
-To connect one molecule to the whole drop, let $N_A$ count how many
-of $N$ independent molecules lie in an interval $A$. By the law of large
-numbers, $N_A/N$ approaches the probability that one molecule lies in $A$.
-If the limiting position density is $u(x,t)$ and the total dye mass is
-$M$, the mass in $A$ is therefore approximately $M\int_A u(x,t)\,dx$.
-The corresponding mass per unit length is $c(x,t)=Mu(x,t)$.
+To connect a single walk to a drop of mass $M$, consider $N$ independent
+walkers of equal mass following the same law. At a given time, let $N_A$
+count the walkers in an interval $A$. By the law of large numbers, the
+mass fraction $N_A/N$ approaches the probability that one walker lies
+in $A$ as $N$ grows. In the continuum model with position density
+$u(x,t)$, the mass in $A$ is therefore $M\int_A u(x,t)\,dx$.
+The mass per unit length is $c(x,t)=Mu(x,t)$.
 
-\section{From the Binomial Distribution to the Gaussian Limit}
-The variance gives a width but leaves the shape undetermined. To find
-the shape, we count paths from the origin to a specified endpoint.
+\section{From the Binomial Distribution to the Gaussian Limit}\label{sec:limit}
+Many distributions share the same variance. To determine the shape,
+we count paths from the origin to each possible endpoint.
 
 \subsection{Counting Paths and the Binomial Distribution}
-Let $K_n$ count the right steps among the first $n$ steps. Each step is an
-independent Bernoulli trial with probability $1/2$ of moving right, so
-$K_n\sim\operatorname{Bin}(n,1/2)$. For a fixed value $k$ of $K_n$,
-there are $\binom{n}{k}$ ways to choose which steps go right. Each
-resulting path has probability $2^{-n}$, so
+Let $K_n$ count the steps to the right. There are $\binom{n}{k}$ ways
+to choose which $k$ of the $n$ steps go right. Each path has probability
+$2^{-n}$, so $K_n$ has the binomial distribution
 \[
   \Pr(K_n=k)=2^{-n}\binom{n}{k},
   \qquad k=0,1,\ldots,n.
@@ -188,12 +193,11 @@ The $K_n$ right steps and $n-K_n$ left steps give the endpoint
   X_n=h[K_n-(n-K_n)]=h(2K_n-n).
 \]
 
-For an integer $j$, the endpoint $jh$ requires exactly $(j+n)/2$ right
-steps. This count is an integer between $0$ and $n$ precisely when $j$
-has the same parity as $n$ and $|j|\le n$. The binomial law then gives
+For $j\in\mathbb Z$, reaching $x_j=jh$ requires $(j+n)/2$ steps to the
+right. This count must be an integer between $0$ and $n$, which gives
 \begin{equation}
   \label{eq:random-walk-endpoint-law}
-  \Pr(X_n=jh)=
+  P(x_j,t):=\Pr(X_n=x_j)=
   \begin{cases}
     2^{-n}\displaystyle\binom{n}{(j+n)/2},
       & |j|\le n\ \text{and}\ j\equiv n\pmod{2},\\[0.5ex]
@@ -206,204 +210,202 @@ two steps only $-2h$, $0$, and $2h$ are possible. This spacing matters
 when we convert probabilities to densities.
 
 \subsection{Stirling's Formula and Taylor Expansion}
-Substituting Stirling's approximation
-$m!\sim\sqrt{2\pi m}(m/e)^m$ into the three factorials and writing
-$p=k/n$ gives
+Write $p=k/n$ and let both $k$ and $n-k$ tend to infinity. Applying
+Stirling's formula $m!\sim\sqrt{2\pi m}(m/e)^m$ to the binomial
+probability in~\eqref{eq:random-walk-endpoint-law} gives
 \[
-  \frac{n!}{2^n k!(n-k)!}
-  \sim \frac{\exp[-nF(p)]}{\sqrt{2\pi n p(1-p)}},
+  \frac{n!}{2^n k!(n-k)!}\sim
+  \frac{e^{-nF(p)}}{\sqrt{2\pi n p(1-p)}},
   \qquad F(p)=\log 2+p\log p+(1-p)\log(1-p).
 \]
-The central value $p=1/2$ corresponds to equal numbers of left and
-right steps. Here $F(1/2)=0$ and $F''(1/2)=4$, since
-$F''(p)=1/p+1/(1-p)$. Symmetry eliminates the odd powers, so
+Near the origin the numbers of left and right steps are nearly equal.
+We therefore expand about $p=1/2$, where $F(1/2)=0$.
+Since $F(p)=F(1-p)$, all odd powers vanish. The second derivative
+$F''(p)=1/p+1/(1-p)$ gives $F''(1/2)=4$, so
 \[
   F(1/2+s)=2s^2+O(s^4),\qquad s=p-1/2.
 \]
-Figure~\ref{fig:central-taylor} shows why the location of the expansion matters.
+The curves in Figure~\ref{fig:central-taylor} separate near $p=0$ and $p=1$.
 
 \begin{figure}[!htbp]
   \centering
   \input{figures/central-taylor.tex}
-  \caption{Quadratic approximation of $F(p)$ near the center.
-    The solid curve is $F(p)$, and the dashed curve is the quadratic
-    Taylor term about $p=1/2$.}
+  \caption{The function $F(p)$ (solid) and its quadratic approximation
+    about $p=1/2$ (dashed).}
   \label{fig:central-taylor}
 \end{figure}
 
-At an attainable position $x=(2k-n)h$, we have $s=x/(2nh)$.
-Hold $t=n\tau>0$ fixed and let $n\to\infty$ with $nh^2=2Dt$.
-On any fixed bounded interval of positions, $s=O(n^{-1/2})$ uniformly.
-Thus $ns^4=O(n^{-1})$, and both factorial arguments $k$ and $n-k$
-grow proportionally to $n$. Since $p(1-p)=1/4-s^2$, we obtain
+The factor $n$ in the exponent also multiplies the Taylor remainder.
+To see why the error still vanishes, fix $t=n\tau>0$ and let $n\to\infty$
+with $nh^2=2Dt$. At a reachable position $x=(2k-n)h$,
+\[
+  s=\frac{x}{2nh}=\frac{x}{2\sqrt{2Dtn}},\qquad
+  nF(p)=\frac{x^2}{2nh^2}+O(ns^4).
+\]
+On every fixed bounded interval of $x$, $s=O(n^{-1/2})$ uniformly.
+Hence $ns^4=O(n^{-1})$ and $p(1-p)=1/4-s^2\to1/4$.
+Both $k$ and $n-k$ grow proportionally to $n$, so Stirling's approximation
+also holds uniformly there. Combining these estimates gives
 \[
   \Pr(X_n=x)\sim\sqrt{\frac{2}{\pi n}}\,
   \exp\left(-\frac{x^2}{2nh^2}\right).
 \]
 
 \subsection{From Discrete Probabilities to a Continuous Density}
-Substitution of $nh^2=2Dt$ separates the cell width from the density,
+Since $nh^2=2Dt$, the local Gaussian approximation~\cite{probability}
+takes the following form on reachable sites in any fixed bounded interval.
 \begin{equation}\label{eq:gauss}
-  P_j^n:=\Pr(X_n=jh)\sim 2h\,u(jh,t),\qquad
-  u(x,t)=\frac{1}{\sqrt{4\pi Dt}}e^{-x^2/(4Dt)} .
+  P(x_j,t)\sim 2h\,u(x_j,t),\qquad
+  u(x,t)=\frac{1}{\sqrt{4\pi Dt}}e^{-x^2/(4Dt)}.
 \end{equation}
-Here $j$ has the same parity as $n$. Summing only over reachable sites
-$x_j=jh$ gives a Riemann sum,
+For fixed $a<b$, let $J_n$ consist of those $j$ with $x_j\in[a,b]$,
+$|j|\le n$ and $j\equiv n\pmod 2$. Summing over $J_n$ gives
 \[
   \Pr(a\le X_n\le b)
-  =\sum_{a\le x_j\le b}2h\,u(x_j,t)+o(1)
-  \longrightarrow \int_a^b u(x,t)\,dx .
+  =\sum_{j\in J_n}2h\,u(x_j,t)+o(1)
+  \longrightarrow \int_a^b u(x,t)\,dx.
 \]
-The uniform relative error tends to zero and the sums stay bounded.
-Using $h$ as the cell width would account for only half the mass.
-The limiting Gaussian has exactly the variance found in Section~2.
+The Riemann sum has mesh $2h\to0$ and stays bounded. Hence the uniformly
+vanishing relative error in~\eqref{eq:gauss} contributes only $o(1)$
+in total. The Gaussian has the variance $2Dt$ predicted in Section~\ref{sec:walk}.
 
-For the recurrence below, write $P(x,t)=P_j^n$ at $x=jh$, $t=n\tau$.
-Dividing the recurrence by $2h$ preserves its form. In the Taylor
-expansion, $u$ denotes a smooth approximation to $P/(2h)$ on the
-reachable sites. The expansion identifies the limiting equation
-formally, while the path count above establishes the interval limit.
-
-\section{Derivation of the Diffusion Equation}
+\section{Derivation of the Diffusion Equation}\label{sec:pde}
 
 \subsection{The One-Step Recurrence}
-For a particle with a probability distribution $P(x,t)$, we assume that it changes
-in a single time step $\tau$ according to the recurrence,and the $x$ value is separated by $h$.
-Using Markov's property, we can express this in terms of its probabilities at time $t+\tau$:
-\begin{equation}\begin{aligned}
-  P(x,t+\tau)=P(x+h,t)\,\Pr(X_{n+1}=x\mid X_n=x+h)\\
-  +P(x-h,t)\,\Pr(X_{n+1}=x\mid X_n=x-h).
-\end{aligned}
-\end{equation}
-The space independent transition rule tells us that $\Pr(X_{n+1}=x\mid X_n=x+h)=\Pr(X_{n+1}=x\mid X_n=x-h)=1/2$.
-So it follows that:
+Write $P(x,t)=\Pr(X_n=x)$ at $x=jh$ and $t=n\tau$, with zero probability
+at unreachable sites. To reach $x$ at the next step, the walker must move
+left from $x+h$ or right from $x-h$. Since the next step is independent
+of the current position, these two possibilities give
 \begin{equation}
-  P(x,t+\tau)=\frac{1}{2}P(x+h,t)+\frac{1}{2}P(x-h,t).
+  \begin{aligned}
+    P(x,t+\tau)
+    &=P(x+h,t)\Pr(Y_{n+1}=-h)+P(x-h,t)\Pr(Y_{n+1}=h)\\
+    &=\tfrac12 P(x+h,t)+\tfrac12 P(x-h,t).
+  \end{aligned}
+  \label{eq:recurrence}
 \end{equation}
-\subsection{Taylor Expansion and Symmetry}
-The probability distribution $u(x,t)$ is a function of both space and time. 
-We can expand it in a Taylor series around the point $(x,t)$ to approximate its values
- at nearby points. For small $h$ and $\tau$, we have:
-\begin{equation}
-  u(x+h,t)=u(x,t)+h\frac{\partial u}{\partial x}(x,t)+\frac{h^2}{2}\frac{\partial^2 u}{\partial x^2}(x,t)+O(h^3),
-\end{equation}
-\begin{equation}
-  u(x-h,t)=u(x,t)-h\frac{\partial u}{\partial x}(x,t)+\frac{h^2}{2}\frac{\partial^2 u}{\partial x^2}(x,t)+O(h^3),
-\end{equation}
-and
-\begin{equation}
-  u(x,t+\tau)=u(x,t)+\tau\frac{\partial u}{\partial t}(x,t)+O(\tau^2).
-\end{equation}
-if the probability distribution satisfies that $u(x,t)$ is sufficiently smooth, then the Taylor expansion is valid.
 
-The symmetry of the summation implies that \[
-  L(x,h,t)=u(x+h,t)+u(x-h,t)=L(x,-h,t).
-\]
-This means that the sum of the two Taylor expansions, which is $L(x,h,t)$, is an even function of $h$. 
-Therefore, all the odd order derivatives will cancel out, and only the even order derivatives will remain.
-For each term of the Taylor expansion, we can see that \[
-\frac{h^{2m+1}}{(2m+1)!}\frac{\partial^{2m+1} u}{\partial x^{2m+1}}(x,t)+\frac{(-h)^{2m+1}}{(2m+1)!}\frac{\partial^{2m+1} u}{\partial x^{2m+1}}(x,t)=0
-\]
-while
+\subsection{Taylor Expansion and Symmetry}
+Since $P/(2h)$ obeys the same recurrence on reachable sites, we study
+its continuum form using a smooth function $u(x,t)$ for $t>0$.
+Assume that $u$ has four continuous spatial derivatives and two
+continuous time derivatives. Taylor expansion gives
+\begin{align*}
+  u(x+h,t)&=u(x,t)+h u_x(x,t)+\frac{h^2}{2}u_{xx}(x,t)
+      +\frac{h^3}{6}u_{xxx}(x,t)+O(h^4),\\
+  u(x-h,t)&=u(x,t)-h u_x(x,t)+\frac{h^2}{2}u_{xx}(x,t)
+      -\frac{h^3}{6}u_{xxx}(x,t)+O(h^4),\\
+  u(x,t+\tau)&=u(x,t)+\tau u_t(x,t)+O(\tau^2).
+\end{align*}
+Here subscripts denote partial derivatives. The spatial sum is an even
+function of $h$, so its odd Taylor terms cancel. In particular,
 \[
-\frac{h^{2m}}{(2m)!}\frac{\partial^{2m} u}{\partial x^{2m}}(x,t)+\frac{(-h)^{2m}}{(2m)!}\frac{\partial^{2m} u}{\partial x^{2m}}(x,t)=\frac{2h^{2m}}{(2m)!}\frac{\partial^{2m} u}{\partial x^{2m}}(x,t)
+  u(x+h,t)+u(x-h,t)=2u(x,t)+h^2 u_{xx}(x,t)+O(h^4).
 \]
-true for all $m \in \mathbb{N}$, so we can see that the odd order derivatives cancel out and 
-the even order derivatives double up.Plug these expansions into the recurrence relation, we get:
-\begin{equation}
-  u(x+h,t)+u(x-h,t)=2u(x,t)+\sum_{m=1}^{k}\frac{2h^{2m}}{(2m)!}\frac{\partial^{2m} u}{\partial x^{2m}}(x,t)+O(h^{2k+2}).
-\end{equation}
-We just need to consider the first two terms of the expansion, so we can write:
-\begin{equation}
-  u(x+h,t)+u(x-h,t)=2u(x,t)+h^2\frac{\partial^2 u}{\partial x^2}(x,t)+O(h^4).
-\end{equation}
+
 \subsection{The Continuum Limit}
-Plugging these expansions into the recurrence relation, we get:
-\begin{equation}
-  \tau\frac{\partial u}{\partial t}(x,t)+O(\tau^2)=\frac{h^2}{2}\frac{\partial^2 u}{\partial x^2}(x,t)+O(h^4).
-\end{equation}
-We can write that:
-\begin{equation}
-  \frac{\partial u}{\partial t}+O(\tau)=\frac{h^2}{2\tau}\frac{\partial^2 u}{\partial x^2}+O(h^4/\tau).
-\end{equation}
-for $h,\tau$ small enough. Then we should find it exist a constant $D$ for 
-which $D=h^2/(2\tau)$. This is called the \emph{diffusive scaling}.Since $h^4/\tau=2Dh^2$, we have that
+Inserting these expansions into the continuum form of
+\eqref{eq:recurrence} and dividing by $\tau$ gives
 \[
-  \frac{\partial u}{\partial t}+O(\tau)=D\frac{\partial^2 u}{\partial x^2}+O(h^2).
+  u_t+O(\tau)=\frac{h^2}{2\tau}u_{xx}+O(h^4/\tau).
 \]
-By taking the limit as $h,\tau$ tend to zero, we obtain that:
+Use the diffusive scaling $D=h^2/(2\tau)>0$ from Section~\ref{sec:walk}.
+Then $h^4/\tau=2Dh^2$, and both error terms vanish as $h,\tau\to0$.
+The resulting continuum equation is
 \begin{equation}
-  \frac{\partial u}{\partial t}=D\frac{\partial^2 u}{\partial x^2},
+  \frac{\partial u}{\partial t}
+  =D\frac{\partial^2u}{\partial x^2}.
+  \label{eq:diffusion-pde}
 \end{equation}
-where $u(x,t)$ is the probability density (consistent with Section~3).
-This is called \emph{the diffusion equation}. 
+This is the diffusion equation. The Taylor derivation identifies it
+formally for a smooth limiting density. Section~\ref{sec:limit} establishes convergence
+of the position probabilities on bounded intervals.
+
 \section{Solving the Diffusion Equation}
 
 \subsection{The Point-Source Initial Condition}
-The PDE equation is a linear PDE, so we can use the additivity property. Divide the initial condition 
-for this PDE into infinite point sources, then we can add up all these point sources' solutions. Now,
-we consider the initial condition as a point source, which is represented by the Dirac delta 
-function $\delta(x-x_0)$. The property of Dirac delta function is that \[
-  \int_{-\infty}^{\infty}\delta(x-x_0)dx=1
-\]
-and\[
-  \delta(x-x_0)=0,\quad x \neq x_0.
-\]
-We will solve the diffusion equation with this initial condition. Assuming the solution is $K(x,x_0,t)$, then
-the total solution can be expressed as\[
-u(x,t)=\int_{-\infty}^{\infty}K(x,y,t)u_0(y)dy.
-\]
-which $K(x,x_0,t)$ is called \emph{the heat kernel}.
-\subsection{Self-Similarity and Reduction to an ODE}
-Let $x_0=0,K(x,t)=K(x,0,t)$. We have the $K(x-x_0,t)=K(x,x_0,t)$ due to the translation symmetry of heat kernel. 
-The heat kernel for $u_0(x)=\delta(x)$ is invariant under the similarity scaling
-\[  x \to \lambda x,t \to \lambda^2t,u_0(x) \to \lambda u_0(\lambda x)
-\]
-If $v(x,t)=K(\lambda x,\lambda^2 t)$, then $v(x,t)$ satisfies the diffusion equation. We can find that its initial 
-condition is the function $\delta(\lambda x)=\lambda^{-1}\delta(x)$. So $\lambda v(x,t)$ is the solution of the diffusion
-equation with initial condition $\delta(x)$. This means that if the function $K(x,t)$ is a heat kernel, 
-then so is $\lambda K(\lambda x,\lambda^2 t)$. The heat kernel is unique, so we can write that\[
-  K(x,t)=\lambda K(\lambda x,\lambda^2 t).
-\]
-We can set $\lambda = 1/\sqrt{t}$, then we have\[
-  K(x,t)=\frac{1}{\sqrt{t}}K(x/\sqrt{t},1).
-\]Let $f(x)=K(x,1)$, then we have\[
-  K(x,t)=\frac{1}{\sqrt{t}}f(x/\sqrt{t}).
-\]plug this into the diffusion equation, we have\[
-  \frac{\partial K}{\partial t}=-\frac{1}{2t^{3/2}}f(x/\sqrt{t})-\frac{x}{2t^2}f'(x/\sqrt{t})=D\frac{1}{t^{3/2}}f''(x/\sqrt{t}),
-\]
-Simple algebra yields that\[
- 2Df''(z)+zf'(z)+f(z)=0
-\]where $z=x/\sqrt{t}$. This is a second order ODE. Finding that $(zf(z))'=zf'(z)+f(z)$, so we can rewrite the ODE as\[
-  2Df''(z)+zf'(z)+f(z)=(2Df'(z)+zf(z))'=0.
-\] we can transform this ODE into a first order ODE as\[
-  2Df'(z)+zf(z)=C.
-\]Let $z=0$, we can find that $C=0$. So there is a solution to this ODE as
+The diffusion equation is linear. Its point-source solution
+$K(x,x_0,t)$ has initial condition $K(x,x_0,0)=\delta(x-x_0)$, where
+$\delta(x-x_0)$ is the Dirac delta distribution of unit mass at $x_0$.
+In terms of a continuous, compactly supported test function $\psi$,
+it satisfies
 \[
-  f(z)=Ae^{-z^2/(4D)}.
-\]where $A$ is a constant. So we have\[
-  K(x,t)=\frac{A}{\sqrt{t}}e^{-x^2/(4Dt)}.
-\] 
-\subsection{The Gaussian Integral and Normalization}
-Now we should find a value for constant $A$ such that \[
-  \int_{-\infty}^\infty K(x,t)dx=1
-\]for all $t>0$. We can use the Gaussian integral to find that\[
-  \int_{-\infty}^\infty e^{-x^2/(4Dt)}dx=\sqrt{4\pi Dt}.
-\]We can calculate the integral in this following way as\[
-  \int_{-\infty}^\infty e^{-x^2/(4Dt)}dx=\int_{-\infty}^\infty e^{-y^2/(4Dt)}dy
-\]while let $x=r\cos \theta,y=r\sin \theta$, we have\[
-  \int_{-\infty}^\infty e^{-x^2/(4Dt)}dx\int_{-\infty}^\infty e^{-y^2/(4Dt)}dy=\int_0^{2\pi}\int_0^\infty re^{-r^2/(4Dt)}drd\theta=2\pi \int_0^\infty re^{-r^2/(4Dt)}dr=4\pi Dt.
-\]So we can find that\[
-  \int_{-\infty}^\infty e^{-x^2/(4Dt)}dx=\sqrt{4\pi Dt}.
-\]For $D=\frac{1}{4}$ and $t=1$, this becomes the standard Gaussian integral $\int_{-\infty}^\infty e^{-x^2}dx=\sqrt{\pi}$. So we can find that\[
-  A=\frac{1}{\sqrt{4\pi D}}.
-\]So we have normalized the solution, and find a unique heat kernel: \[
-  K(x,t)=\frac{1}{\sqrt{4\pi Dt}}e^{-x^2/(4Dt)}.
+  \int_{\mathbb R}\delta(x-x_0)\psi(x)\,dx=\psi(x_0).
 \]
+The general solution for an integrable initial density $u_0$ can be
+constructed by superposing point-source solutions.
+\[
+  u(x,t)=\int_{\mathbb R}K(x,y,t)\,u_0(y)\,dy.
+\]
+The function $K(x,x_0,t)$ is called the heat kernel~\cite{strang}. Translation
+invariance gives $K(x,x_0,t)=K(x-x_0,t)$, where $K(x,t)=K(x,0,t)$.
+
+\subsection{Self-Similarity and Reduction to an ODE}
+For $\lambda>0$, the rescaled function
+$\lambda K(\lambda x,\lambda^2t)$ satisfies the diffusion equation
+and has the same point-source initial condition, since
+$\lambda\delta(\lambda x)=\delta(x)$. By uniqueness of the normalized
+heat kernel on $\mathbb R$,
+\[
+  K(x,t)=\lambda K(\lambda x,\lambda^2t).
+\]
+Taking $\lambda=1/\sqrt t$ and defining $f(z)=K(z,1)$ gives
+\[
+  K(x,t)=t^{-1/2}f(z),\qquad z=\frac{x}{\sqrt t}.
+\]
+From \eqref{eq:diffusion-pde},
+\[
+  -\frac{f(z)+zf'(z)}{2t^{3/2}}
+  =\frac{D}{t^{3/2}}f''(z).
+\]
+Multiplying by $2t^{3/2}$ gives the ODE
+\[
+  2Df''(z)+zf'(z)+f(z)=0.
+\]
+Since $(zf(z))'=zf'(z)+f(z)$, integration yields
+\[
+  2Df'(z)+zf(z)=C.
+\]
+Reflection symmetry of the equation and the initial condition implies
+that $K$ and $f$ are even. Therefore $f'(0)=0$, and evaluating at $z=0$
+gives $C=0$. Solving the resulting first-order equation gives
+\[
+  f(z)=Ae^{-z^2/(4D)},\qquad
+  K(x,t)=\frac{A}{\sqrt t}e^{-x^2/(4Dt)}.
+\]
+
+\subsection{The Gaussian Integral and Normalization}
+To determine $A$, impose $\int_{\mathbb R}K(x,t)\,dx=1$ for $t>0$.
+Let $I=\int_{\mathbb R}e^{-x^2/(4Dt)}\,dx$. Squaring the integral and
+using polar coordinates in the plane gives
+\[
+  \begin{aligned}
+    I^2
+      &=\int_{\mathbb R^2}e^{-(x^2+y^2)/(4Dt)}\,dx\,dy\\
+      &=\int_0^{2\pi}\int_0^\infty r e^{-r^2/(4Dt)}\,dr\,d\theta\\
+      &=2\pi\int_0^\infty r e^{-r^2/(4Dt)}\,dr
+       =4\pi Dt.
+  \end{aligned}
+\]
+Thus $I=\sqrt{4\pi Dt}$ and $A=1/\sqrt{4\pi D}$. The normalized heat
+kernel is
+\begin{equation}\label{eq:kernel}
+  K(x,t)=\frac{1}{\sqrt{4\pi Dt}}e^{-x^2/(4Dt)}.
+\end{equation}
+The substitution $w=x/\sqrt{2Dt}$ verifies the point-source
+initial condition. For each continuous, compactly supported $\psi$,
+\[
+  \int_{\mathbb R}K(x,t)\psi(x)\,dx
+  =\int_{\mathbb R}\frac{e^{-w^2/2}}{\sqrt{2\pi}}\,
+      \psi(\sqrt{2Dt}\,w)\,dw
+  \longrightarrow\psi(0)\quad(t\downarrow0).
+\]
+The convergence follows from dominated convergence.
+
 \subsection{Agreement with the Random Walk Limit}
 This heat kernel is exactly the density $u(x,t)$ obtained in
 \eqref{eq:gauss} as the limit of the random walk. The two results come
-from different routes. In Section~3 we counted paths and applied
+from different routes. In Section~\ref{sec:limit} we counted paths and applied
 Stirling's formula, while here we solved the diffusion equation using
 self-similarity and normalization. Both routes lead to the same Gaussian
 with variance $2Dt$, so the diffusion equation describes the same
@@ -412,141 +414,163 @@ spreading as the random walk.
 \section{Extension to Higher Dimensions}
 
 \subsection{The Multidimensional Diffusion Equation}
-In a beaker, a molecule can move along three axes. On a $d$-dimensional
-grid, let each step choose one of the $2d$ directions $\pm\mathbf e_i$
-with equal probability, where $\mathbf e_i$ is the unit vector along
-axis $i$. A step still has length $h$, but it changes any specified
-coordinate with probability only $1/d$. Its variance along that axis
-is therefore $h^2/d$. To keep the same diffusivity per coordinate, set
+On a $d$-dimensional grid, each independent step takes one of the $2d$
+values $\pm h\mathbf e_i$ with equal probability, where $\mathbf e_i$
+is the unit vector along axis $i$. A given coordinate changes with
+probability $1/d$, so its one-step variance is $h^2/d$. The diffusivity
+along each axis is therefore
 \[
   D=\frac{h^2}{2d\tau}.
 \]
-Averaging over the $2d$ neighbors and pairing opposite directions as
-in Section~4 gives
+For a smooth density $u_d(\mathbf x,t)$, pairing opposite neighbors
+as in Section~\ref{sec:pde} gives one second derivative per axis,
 \[
- \frac{u(\mathbf x,t+\tau)-u(\mathbf x,t)}{\tau}
+ \partial_t u_d+O(\tau)
  =\frac{h^2}{2d\tau}\sum_{i=1}^d
- \frac{\partial^2u}{\partial x_i^2}(\mathbf x,t)+O(h^4/\tau).
+ \frac{\partial^2u_d}{\partial x_i^2}+O(h^4/\tau).
 \]
-The remainder vanishes under this scaling, leaving
-$\partial_t u=D\Delta u$, where $\Delta=\sum_i\partial_{x_i}^2$.
+As $h,\tau\to0$ at fixed $D$, both error terms vanish, leaving
+$\partial_t u_d=D\Delta u_d$, where $\Delta=\sum_{i=1}^d\partial_{x_i}^2$.
 
-For a unit release at the origin, take the product of the one-dimensional
-densities in \eqref{eq:gauss}. Writing $r^2=\sum_i x_i^2$ gives
+For a unit release at the origin, let $r^2=\sum_i x_i^2$ and take
+the product of the heat kernels in~\eqref{eq:kernel},
 \begin{equation}\label{eq:multi}
- u_d(\mathbf x,t)=\prod_{i=1}^d u(x_i,t)
+ u_d(\mathbf x,t)=\prod_{i=1}^d K(x_i,t)
  =\frac{\exp[-r^2/(4Dt)]}{(4\pi Dt)^{d/2}}.
 \end{equation}
-The product rule gives one time derivative per factor. Each equals
-$D$ times the corresponding second spatial derivative, as direct
-differentiation of \eqref{eq:gauss} shows. The product integrates to
-one and concentrates at the origin as $t\downarrow0$. This construction
-works even though the coordinates of a single lattice step are dependent.
+Only one coordinate changes per step, so the coordinate increments
+are dependent. We verify the product directly using~\eqref{eq:diffusion-pde},
+\[
+ \partial_t u_d
+ =\sum_{i=1}^d \partial_t K(x_i,t)\prod_{j\ne i} K(x_j,t)
+ =D\sum_{i=1}^d \partial_{x_i}^2 u_d.
+\]
+Each factor integrates to one and concentrates at zero as $t\downarrow0$,
+so the product has the required unit point source.
 
 \subsection{Mean-Square Displacement and Dimension}
-Let $R_n$ be the distance from the origin after $n$ steps.
-Each coordinate has variance $nh^2/d=2Dt$ and mean zero. Adding the
-squares gives
+Write $X_{n,i}$ for the $i$th coordinate after $n$ steps and $R_n$
+for the distance from the origin. Each coordinate has mean zero and
+variance $nh^2/d=2Dt$. Linearity of expectation gives the exact
+mean-square displacement (MSD) of the walk,
 \[
  \operatorname{E}[R_n^2]=\sum_{i=1}^d\operatorname{E}[X_{n,i}^2]
  =2dDt.
 \]
-A camera tracking two coordinates of a freely diffusing molecule would
-therefore measure a mean-square displacement of $4Dt$. Tracking all
-three would give $6Dt$. The distinction matters when estimating $D$
-from a recorded trajectory.
+For a particle diffusing in three dimensions, the MSD is $6Dt$ in
+space but $4Dt$ in the image plane of a camera. Applying the
+three-dimensional formula to a projected trajectory would underestimate
+$D$ by one third.
 
+\clearpage
 \section{Numerical Experiments}
 
 \subsection{Convergence to the Gaussian Distribution}
-We simulated $N=100{,}000$ independent walks from zero with $h=\tau=1$,
-so $D=1/2$. At each step we drew one fair binary outcome per walker
-and added $+1$ or $-1$ to its position. We recorded the same walks at
-$n=4,16,64,256$ using NumPy's PCG64 generator with seed 2026
-(see \texttt{simulate.py}).
+We simulated $N=100{,}000$ independent one-dimensional walks from the
+origin for 256 steps. We used the step length and duration as units,
+so $h=\tau=1$ and $D=1/2$. At each step, the script \texttt{simulate.py}
+used NumPy's PCG64 generator (seed 2026) to choose $+1$ or $-1$ with
+equal probability for each walker.
 
-To compare shapes at different times, we divide positions by their
-theoretical standard deviation $\sqrt n$. In the coordinate
-$w=x/\sqrt n$, adjacent reachable sites are $2/\sqrt n$ apart.
-Dividing each observed frequency by this spacing gives the heights
-in Figure~\ref{fig:walk}. Each bar has area equal to its observed
-probability.
+Section~\ref{sec:limit} holds time fixed while shrinking the steps.
+Here we keep the step length and duration fixed and run the walks
+longer. Both procedures give the same standardized distribution
+because the step length and duration cancel,
+\[
+  \frac{X_n}{\sqrt{2Dt}}=\frac{h(2K_n-n)}{h\sqrt n}
+  =\frac{2K_n-n}{\sqrt n}.
+\]
+In our units this coordinate is $w=x/\sqrt n$. To compare the simulated
+positions with a standard Gaussian, we divide the relative frequency at
+each site by the spacing $2/\sqrt n$. The area of each bar in
+Figure~\ref{fig:walk} then equals the fraction of walkers at that site.
 
 \begin{figure}[!htbp]
 \centering
-\foreach \steps in {4,64}{
+\foreach \steps/\panel in {4/a,64/b}{%
 \begin{tikzpicture}
 \begin{axis}[width=.485\linewidth,height=5.1cm,
- title={$n=\steps$},title style={font=\small},
- xmin=-3.2,xmax=3.2,ymin=0,ymax=.45,
+ title={(\panel) $n=\steps$},title style={font=\small},
+ xmin=-3.125,xmax=3.125,ymin=0,ymax=.45,
  xtick={-3,-2,...,3},ytick={0,.2,.4},
- xlabel={$w$},ylabel={Density},axis lines=left,
+ xlabel={Standardized position $w$},ylabel={Density},axis lines=left,
  tick label style={font=\footnotesize},label style={font=\small}]
 \pgfmathsetmacro{\barwidth}{2/sqrt(\steps)}
 \addplot[ybar,bar width=\barwidth,fill=coverblue!19,draw=coverblue!75]
  table {figures/walk-\steps.dat};
-\addplot[red!65!black,thick,domain=-3.2:3.2,samples=100]
+\addplot[red!65!black,thick,domain=-3.125:3.125,samples=101]
  {exp(-x^2/2)/sqrt(2*pi)};
 \end{axis}
 \end{tikzpicture}}
-\caption{Simulated endpoint densities and the standard Gaussian curve.
-After four steps only five positions are possible. After 64 steps the
-narrower cells resolve the peak and the tails more closely.}
+\caption{Standardized positions of $100{,}000$ walkers (bars) and the
+standard Gaussian density (curve). (a) All five possible endpoints
+after four steps. (b) The central range after 64 steps. The displayed
+cells contain $99.86\%$ of the walkers in (b).}
 \label{fig:walk}
 \end{figure}
 
-At the origin we can separate sampling error from the error of the
-Gaussian approximation. For even $n$ the exact probability is
-$2^{-n}\binom{n}{n/2}$, while \eqref{eq:gauss} gives $\sqrt{2/(\pi n)}$.
-The latter exceeds the exact value by about $6.4\%$ at four steps
-and $0.10\%$ at 256 steps. At 256 steps the simulation differs from
-the exact value by more than the Gaussian approximation does
-(Table~\ref{tab:walk}). Increasing $N$ reduces sampling noise, whereas
-increasing $n$ refines the standardized lattice.
+At the origin, we can distinguish the error of the Gaussian approximation
+from sampling noise. For even $n$, the probability of being at the origin
+after $n$ steps, including walkers who returned earlier, is
+\[
+  q_n=\Pr(X_n=0)=2^{-n}\binom{n}{n/2}
+  \sim 2h\,u(0,n\tau)=\sqrt{\frac{2}{\pi n}}.
+\]
+The Gaussian estimate exceeds $q_n$ by $6.4\%$ at four steps and by only
+$0.10\%$ at 256 steps (Table~\ref{tab:walk}). At 256 steps the observed
+fraction differs from $q_n$ by about $0.00048$. This is smaller than
+one standard error, $\sqrt{q_n(1-q_n)/N}\approx0.00069$.
+Increasing $n$ refines the standardized lattice, while increasing $N$
+reduces the sampling noise at a given step.
 
+\clearpage
 \begin{table}[!htbp]
 \centering
-\caption{Return probability and mean-square displacement (MSD).
-The last column estimates the standard error of the simulated MSD.}
+\caption{Probability of being at the origin and mean-square displacement
+for $100{,}000$ walks. The last column gives the estimated standard
+error of the simulated MSD.}
 \label{tab:walk}
 \renewcommand{\arraystretch}{1.17}
-\begin{tabular}{r rrr rr}
-\hline
- & \multicolumn{3}{c}{Return probability} & \multicolumn{2}{c}{Squared displacement}\\
-\cline{2-4}\cline{5-6}
+\begin{tabular}{@{}r rrr rr@{}}
+\toprule
+ & \multicolumn{3}{c}{$\Pr(X_n=0)$} & \multicolumn{2}{c}{Squared displacement}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
 $n$ & Simulated & Exact & Gaussian & MSD & Std.\ error\\
-\hline
+\midrule
 \input figures/walk-results.tex%
-\hline
+\bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Growth of Mean-Square Displacement}
-For position $X_n^{(m)}$ of walker $m$, we estimate
+Let $X_n^{(m)}$ be the position of walker $m$ after $n$ steps.
+We estimate the MSD by averaging the squared displacements,
 \[
  \widehat{\mathrm{MSD}}(n)=\frac1N\sum_{m=1}^N (X_n^{(m)})^2.
 \]
-The standard error is the sample standard deviation of these squared
-positions divided by $\sqrt N$. Here $2Dt=n$, so the predicted MSD
-equals the first column of Table~\ref{tab:walk}. The largest relative
-discrepancy occurs at $n=64$, where the sample mean is $63.394$,
-about $0.95\%$ below the prediction. From $n=16$ to $256$ the measured
-root-mean-square distance rises from $3.99$ to $15.99$, almost exactly
-the fourfold increase predicted for a sixteenfold increase in time.
+We divide the sample standard deviation of the squared displacements
+by $\sqrt N$ to estimate the standard error. The prediction is $2Dt=n$.
+Among the four times in Table~\ref{tab:walk}, the largest relative
+discrepancy occurs at $n=64$, where the observed MSD of $63.394$
+falls $0.95\%$ below the prediction.
 
-Figure~\ref{fig:msd} shows the intermediate times as well. Since the
-same walkers contribute to every point, neighboring estimates are
-correlated.
+To check the growth between these times, we also recorded the MSD every
+16 steps (Figure~\ref{fig:msd}). The largest absolute relative error
+among those 16 measurements occurs at $n=32$, where the MSD of $31.601$
+is $1.25\%$ below the prediction. The same walkers contribute to each
+measurement, so the errors at successive times are correlated.
 
 \begin{figure}[!htbp]
 \centering
+\pgfplotsset{msd panel/.style={
+ width=.485\linewidth,height=5.7cm,axis lines=left,xmin=0,xmax=270,
+ xtick={0,64,128,192,256},xlabel={Step number $n$},
+ tick label style={font=\footnotesize},label style={font=\small},
+ title style={font=\small}}}
 \begin{tikzpicture}
-\begin{axis}[width=.84\linewidth,height=6.3cm,
- axis lines=left,xmin=0,xmax=265,ymin=0,ymax=270,
- xtick={0,64,128,192,256},ytick={0,64,128,192,256},
- xlabel={Time $t$},ylabel={Mean-square displacement},
- tick label style={font=\small},label style={font=\small},
- legend style={at={(.04,.95)},anchor=north west,draw=none,font=\small}]
+\begin{axis}[msd panel,title={(a) Mean-square displacement},
+ ymin=0,ymax=270,ytick={0,64,128,192,256},ylabel={MSD (step lengths squared)},
+ legend style={at={(.02,.98)},anchor=north west,draw=none,font=\footnotesize}]
 \addplot[coverblue,thick,domain=0:256,samples=2]{x};
 \addlegendentry{Theory $2Dt$}
 \addplot[only marks,mark=*,mark size=1.8pt,red!65!black]
@@ -554,48 +578,88 @@ correlated.
 \addlegendentry{Simulation}
 \end{axis}
 \end{tikzpicture}
-\caption{Mean-square displacement sampled every 16 steps. The slope
-of the line follows from the step length and duration, with no fit to the data.}
+\begin{tikzpicture}
+\begin{axis}[msd panel,title={(b) Deviation from theory},
+ ymin=-1.5,ymax=.5,ytick={-1.5,-1,-.5,0,.5},ylabel={Relative error (\%)}]
+\addplot[coverblue,dashed,domain=0:260,samples=2]{0};
+\addplot[only marks,mark=*,mark size=1.8pt,red!65!black]
+ table[skip first n=1,header=false,x index=0,
+ y expr={100*(\thisrowno{1}-\thisrowno{0})/\thisrowno{0}}]
+ {figures/walk-msd.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Growth of the MSD for $100{,}000$ walks sampled every 16 steps.
+(a) The simulated means (points) follow the prediction $2Dt=n$ (line),
+with no fitted parameters. (b) Signed relative error
+$100(\widehat{\mathrm{MSD}}(n)-n)/n$ in percent for $n>0$.
+The dashed line marks zero error.}
 \label{fig:msd}
 \end{figure}
+
+Taking square roots returns us to the width of the cloud. From $n=16$
+to $n=256$ the measured RMS displacement increases from $3.99$ to
+$15.99$ step lengths. The sixteenfold increase in time thus gives
+almost exactly the fourfold increase in width predicted by the walk.
+
 \clearpage
 \section{Discussion and Conclusion}
 
 \subsection{Interpreting the Diffusion of Ink}
-A molecule is as likely to move toward the release point as away from it
-when it is on either side of the origin in one dimension. Yet the cloud
-widens because every independent step adds to the variance. The center
-stays fixed while the width along each axis grows as $\sqrt{2Dt}$.
+Why does the center fade if a molecule has no preference for moving
+outward? Consider two neighboring regions, one rich in dye and one
+dilute. With equal crossing probabilities in both directions, more
+molecules cross from the crowded side on average because more start
+there~\cite{crank}. At the peak of a Gaussian, the same effect appears
+in \eqref{eq:diffusion-pde}. The curvature $u_{xx}$ is negative, so
+the density decreases even though the mean position stays fixed.
 
-For a point release of mass $M$ in three dimensions, \eqref{eq:multi}
-gives $c(\mathbf 0,t)=M/(4\pi Dt)^{3/2}$. Between $t$ and $4t$ the
-width doubles along each axis. The same mass then occupies a characteristic
-volume eight times as large, and the concentration at the center falls
-to one eighth of its previous value. This accounts for the fading
-center and expanding cloud with a single parameter, $D$.
+For a point release of mass $M$ in three dimensions, the concentration
+is $c(\mathbf x,t)=M u_3(\mathbf x,t)$. Equation~\eqref{eq:multi} gives
+\[
+ c(\mathbf 0,t)=\frac{M}{(4\pi Dt)^{3/2}},\qquad
+ \frac{c(\mathbf 0,4t)}{c(\mathbf 0,t)}=\frac18.
+\]
+Between $t$ and $4t$ the width doubles along each axis. A region scaled
+with the cloud therefore increases eightfold in volume while containing
+the same fraction of the dye. The factor $1/8$ describes local
+concentration. A photograph records light passing through a range of
+depths, so its brightness need not change by the same factor.
 
 \subsection{Model Limitations and Further Directions}
-A real drop has an initial width. If the initial position is independent
-of subsequent steps, its variance adds to the variance of the walk,
-giving $\sigma^2(t)=\sigma^2(0)+2Dt$ along one axis. This suggests an
-experimental test. Measure the variance at several times and use half
-the slope to estimate $D$ without assuming a point release.
+A real drop has a finite initial width. If the initial position is
+independent of the subsequent steps, variances add along each axis,
+\[
+  \sigma^2(t)=\sigma^2(0)+2Dt.
+\]
+To estimate $D$ experimentally, one could integrate the measured
+concentration over the two transverse coordinates, normalize the
+resulting one-dimensional profile to unit mass, and plot its variance
+against time. Half the slope estimates $D$, and the intercept accounts
+for the initial width.
 
-Such a measurement requires a time interval in which bulk flow is
-negligible and the cloud remains far from the walls. In a closed
-beaker with impermeable walls, diffusion eventually produces a uniform
-concentration $M/V$ in the available volume $V$~\cite{crank}.
-The simulations test the random-walk model. Deciding when it describes
-a particular ink drop would require concentration measurements under
-controlled flow and boundary conditions.
+This test requires negligible bulk flow and a cloud that remains far
+from the walls. In a closed beaker of volume $V$ with impermeable walls,
+diffusion eventually produces a uniform concentration $M/V$~\cite{crank}.
+The variance then levels off. The simulations show how independent
+steps produce a Gaussian profile and a width proportional to $\sqrt t$
+in free space. Measuring how long the variance grows linearly would
+help identify the interval over which this model describes an actual drop.
 
 \phantomsection
 \addcontentsline{toc}{section}{References}
 \begin{thebibliography}{9}
 \bibitem{einstein} A. Einstein. \emph{Investigations on the Theory of
-the Brownian Movement}. Dover, 1956, paper I, \S4.
-\bibitem{walk} C. H. Rycroft and M. Z. Bazant. Introduction to Random
-Walks and Diffusion. MIT 18.366, Lecture 1, February 1, 2005.
+the Brownian Movement}. Edited by R. F\"urth, translated by A. D. Cowper.
+Dover, 1956, paper I, \S4.
+\bibitem{walk} C. H. Rycroft and M. Z. Bazant.
+\href{https://ocw.mit.edu/courses/18-366-random-walks-and-diffusion-fall-2006/521d5db639ed6c8761c96fa6d1627fca_lec01.pdf}{\emph{Introduction to Random Walks and Diffusion}}.
+MIT 18.366, Lecture 1, February 1, 2005, pp.~2--4.
+\bibitem{probability} C. M. Grinstead and J. L. Snell.
+\href{https://math.dartmouth.edu/~prob/prob/prob.pdf}{\emph{Introduction to Probability}}.
+The CHANCE Project, July 4, 2006, \S9.1, pp.~325--330.
+\bibitem{strang} G. Strang.
+\href{https://math.mit.edu/classes/18.086/2006/am54.pdf}{\emph{The Heat Equation and
+Convection-Diffusion}}. Section 5.4, MIT, 2006, pp.~1--4.
 \bibitem{crank} J. Crank. \emph{The Mathematics of Diffusion}.
 Second edition, Clarendon Press, Oxford, 1975, Chapters 1--2 and 4.
 \end{thebibliography}
