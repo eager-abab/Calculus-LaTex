@@ -302,16 +302,16 @@ The symmetry of the summation implies that \[
 This means that the sum of the two Taylor expansions, which is $L(x,h,t)$, is an even function of $h$. 
 Therefore, all the odd order derivatives will cancel out, and only the even order derivatives will remain.
 For each term of the Taylor expansion, we can see that \[
-\frac{h^{2n+1}}{(2n+1)!}\frac{\partial^{2n+1} u}{\partial x^{2n+1}}(x,t)+\frac{(-h)^{2n+1}}{(2n+1)!}\frac{\partial^{2n+1} u}{\partial x^{2n+1}}(x,t)=0
+\frac{h^{2m+1}}{(2m+1)!}\frac{\partial^{2m+1} u}{\partial x^{2m+1}}(x,t)+\frac{(-h)^{2m+1}}{(2m+1)!}\frac{\partial^{2m+1} u}{\partial x^{2m+1}}(x,t)=0
 \]
 while
 \[
-\frac{h^{2n}}{(2n)!}\frac{\partial^{2n} u}{\partial x^{2n}}(x,t)+\frac{(-h)^{2n}}{(2n)!}\frac{\partial^{2n} u}{\partial x^{2n}}(x,t)=\frac{2h^{2n}}{(2n)!}\frac{\partial^{2n} u}{\partial x^{2n}}(x,t)
+\frac{h^{2m}}{(2m)!}\frac{\partial^{2m} u}{\partial x^{2m}}(x,t)+\frac{(-h)^{2m}}{(2m)!}\frac{\partial^{2m} u}{\partial x^{2m}}(x,t)=\frac{2h^{2m}}{(2m)!}\frac{\partial^{2m} u}{\partial x^{2m}}(x,t)
 \]
-true for all $n \in \mathbb{N}$, so we can see that the odd order derivatives cancel out and 
+true for all $m \in \mathbb{N}$, so we can see that the odd order derivatives cancel out and 
 the even order derivatives double up.Plug these expansions into the recurrence relation, we get:
 \begin{equation}
-  u(x+h,t)+u(x-h,t)=2u(x,t)+\sum_{n=1}^{k}\frac{2h^{2n}}{(2n)!}\frac{\partial^{2n} u}{\partial x^{2n}}(x,t)+O(h^{2k+2}).
+  u(x+h,t)+u(x-h,t)=2u(x,t)+\sum_{m=1}^{k}\frac{2h^{2m}}{(2m)!}\frac{\partial^{2m} u}{\partial x^{2m}}(x,t)+O(h^{2k+2}).
 \end{equation}
 We just need to consider the first two terms of the expansion, so we can write:
 \begin{equation}
@@ -340,44 +340,74 @@ This is called \emph{the diffusion equation}.
 \section{Solving the Diffusion Equation}
 
 \subsection{The Point-Source Initial Condition}
-The PDE equation is a linear PDE, so we can use the additivity property.Divide the initial condition 
-for this PDE into infinite point sources,then we can add up all these point sources' solutions.Now,
+The PDE equation is a linear PDE, so we can use the additivity property. Divide the initial condition 
+for this PDE into infinite point sources, then we can add up all these point sources' solutions. Now,
 we consider the initial condition as a point source, which is represented by the Dirac delta 
-function $\delta(x-x_0)$.The property of Dirac delta function is that \[
+function $\delta(x-x_0)$. The property of Dirac delta function is that \[
   \int_{-\infty}^{\infty}\delta(x-x_0)dx=1
 \]
 and\[
   \delta(x-x_0)=0,\quad x \neq x_0.
 \]
-We will solve the diffusion equation with this initial condition. Assuming the soltion is $K(x,x_0,t)$, then
+We will solve the diffusion equation with this initial condition. Assuming the solution is $K(x,x_0,t)$, then
 the total solution can be expressed as\[
 u(x,t)=\int_{-\infty}^{\infty}K(x,y,t)u_0(y)dy.
 \]
 which $K(x,x_0,t)$ is called \emph{the heat kernel}.
 \subsection{Self-Similarity and Reduction to an ODE}
-Let $x_0=0,K(x,t)=K(x,0,t)$.We have the $K(x-x_0,t)=K(x,x_0,t)$ due to the translation symmetry of heat kernel. 
+Let $x_0=0,K(x,t)=K(x,0,t)$. We have the $K(x-x_0,t)=K(x,x_0,t)$ due to the translation symmetry of heat kernel. 
 The heat kernel for $u_0(x)=\delta(x)$ is invariant under the similarity scaling
 \[  x \to \lambda x,t \to \lambda^2t,u_0(x) \to \lambda u_0(\lambda x)
 \]
-If $v(x,t)=K(\lambda x,\lambda^2 t)$,then $v(x,t)$ satisfies the diffusion equation. We can find that its initial 
-condition is the function $\delta(\lambda x)=\lambda^{-1}\delta(x)$.So $\lambda v(x,t)$ is the solution of the diffusion
-equation with initial condition $\delta(x)$.This means that if the function $K(x,t)$ is a heat kernel, 
-then so is $\lambda K(\lambda x,\lambda^2 t)$.The heat kernel is unique,so we can write that\[
+If $v(x,t)=K(\lambda x,\lambda^2 t)$, then $v(x,t)$ satisfies the diffusion equation. We can find that its initial 
+condition is the function $\delta(\lambda x)=\lambda^{-1}\delta(x)$. So $\lambda v(x,t)$ is the solution of the diffusion
+equation with initial condition $\delta(x)$. This means that if the function $K(x,t)$ is a heat kernel, 
+then so is $\lambda K(\lambda x,\lambda^2 t)$. The heat kernel is unique, so we can write that\[
   K(x,t)=\lambda K(\lambda x,\lambda^2 t).
 \]
 We can set $\lambda = 1/\sqrt{t}$, then we have\[
   K(x,t)=\frac{1}{\sqrt{t}}K(x/\sqrt{t},1).
-\]Let $f(x)=K(x,1)$,then we have\[
+\]Let $f(x)=K(x,1)$, then we have\[
   K(x,t)=\frac{1}{\sqrt{t}}f(x/\sqrt{t}).
 \]plug this into the diffusion equation, we have\[
   \frac{\partial K}{\partial t}=-\frac{1}{2t^{3/2}}f(x/\sqrt{t})-\frac{x}{2t^2}f'(x/\sqrt{t})=D\frac{1}{t^{3/2}}f''(x/\sqrt{t}),
 \]
 Simple algebra yields that\[
  2Df''(z)+zf'(z)+f(z)=0
-\]where $z=x/\sqrt{t}$.This is a second order ODE.
+\]where $z=x/\sqrt{t}$. This is a second order ODE. Finding that $(zf(z))'=zf'(z)+f(z)$, so we can rewrite the ODE as\[
+  2Df''(z)+zf'(z)+f(z)=(2Df'(z)+zf(z))'=0.
+\] we can transform this ODE into a first order ODE as\[
+  2Df'(z)+zf(z)=C.
+\]Let $z=0$, we can find that $C=0$. So there is a solution to this ODE as
+\[
+  f(z)=Ae^{-z^2/(4D)}.
+\]where $A$ is a constant. So we have\[
+  K(x,t)=\frac{A}{\sqrt{t}}e^{-x^2/(4Dt)}.
+\] 
 \subsection{The Gaussian Integral and Normalization}
-
+Now we should find a value for constant $A$ such that \[
+  \int_{-\infty}^\infty K(x,t)dx=1
+\]for all $t>0$. We can use the Gaussian integral to find that\[
+  \int_{-\infty}^\infty e^{-x^2/(4Dt)}dx=\sqrt{4\pi Dt}.
+\]We can calculate the integral in this following way as\[
+  \int_{-\infty}^\infty e^{-x^2/(4Dt)}dx=\int_{-\infty}^\infty e^{-y^2/(4Dt)}dy
+\]while let $x=r\cos \theta,y=r\sin \theta$, we have\[
+  \int_{-\infty}^\infty e^{-x^2/(4Dt)}dx\int_{-\infty}^\infty e^{-y^2/(4Dt)}dy=\int_0^{2\pi}\int_0^\infty re^{-r^2/(4Dt)}drd\theta=2\pi \int_0^\infty re^{-r^2/(4Dt)}dr=4\pi Dt.
+\]So we can find that\[
+  \int_{-\infty}^\infty e^{-x^2/(4Dt)}dx=\sqrt{4\pi Dt}.
+\]For $D=\frac{1}{4}$ and $t=1$, this becomes the standard Gaussian integral $\int_{-\infty}^\infty e^{-x^2}dx=\sqrt{\pi}$. So we can find that\[
+  A=\frac{1}{\sqrt{4\pi D}}.
+\]So we have normalized the solution, and find a unique heat kernel: \[
+  K(x,t)=\frac{1}{\sqrt{4\pi Dt}}e^{-x^2/(4Dt)}.
+\]
 \subsection{Agreement with the Random Walk Limit}
+This heat kernel is exactly the density $u(x,t)$ obtained in
+\eqref{eq:gauss} as the limit of the random walk. The two results come
+from different routes. In Section~3 we counted paths and applied
+Stirling's formula, while here we solved the diffusion equation using
+self-similarity and normalization. Both routes lead to the same Gaussian
+with variance $2Dt$, so the diffusion equation describes the same
+spreading as the random walk.
 
 \section{Extension to Higher Dimensions}
 
